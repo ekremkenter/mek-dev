@@ -148,7 +148,44 @@ h3, .lead { text-wrap: balance; }
 .frame.has-video { padding: 0; border: 1px solid var(--line); background: var(--ink); }
 .frame.wait { background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
 .badge { display: inline-block; margin-top: 18px; padding: 8px 16px; border-radius: 8px; font: 600 19px/1.3 var(--f-w); letter-spacing: 0.12em; color: #12804a; background: rgba(30, 179, 93, 0.12); }
-.frame:not(.has-video) + .badge { display: none; }
+#demoFrame:not(.has-video) + .badge { display: none; }
+
+/* ---------- Ekran örnekleri: çizim, gerçek ekran görüntüsü değil. Her birinde "ILLUSTRATION" yazar. ---------- */
+.split { display: grid; grid-template-columns: 1fr var(--w, 800px); gap: 72px; align-items: start; }
+.shot { display: flex; flex-direction: column; margin: 0; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(30, 18, 47, 0.12); }
+.shot__bar { display: flex; align-items: center; gap: 14px; padding: 15px 26px; background: var(--surface); border-bottom: 1px solid var(--line); font: 600 19px/1.3 var(--f-w); letter-spacing: 0.14em; color: var(--text); }
+.shot__bar::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); }
+.shot__bar em { margin-left: auto; font-style: normal; color: var(--muted); }
+.shot__body { display: flex; flex-direction: column; gap: 14px; padding: 22px 26px 26px; }
+.msg { max-width: 84%; padding: 14px 22px; border-radius: 20px; font-size: 26px; line-height: 1.34; }
+.msg.me { align-self: flex-end; justify-self: end; border-bottom-right-radius: 6px; background: var(--purple); color: #fff; }
+.msg.ai { align-self: flex-start; justify-self: start; border-bottom-left-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+.by { display: block; margin-bottom: 4px; font: 600 16px/1.3 var(--f-w); letter-spacing: 0.14em; color: var(--muted); }
+.msg.me .by { color: var(--hl-dark); }
+.offer { align-self: flex-start; width: 88%; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.offer .by { margin: 0; padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--line); color: var(--purple); }
+.offer__row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 13px 20px; font-size: 25px; line-height: 1.3; }
+.offer__row + .offer__row { border-top: 1px solid var(--line); }
+.offer__row b { display: block; font-weight: 600; color: var(--text); }
+.offer__row span { color: var(--muted); }
+.offer__row strong { font: 700 30px/1 var(--f-d); color: var(--ink); white-space: nowrap; }
+.ask { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 18px; border: 2px solid var(--purple); border-radius: 16px; background: #fbf7fc; font-size: 25px; line-height: 1.32; color: var(--text); }
+.ask .by { margin: 0; color: var(--purple); }
+.ask small { font-size: 21px; color: var(--muted); }
+.ask__btns { display: flex; gap: 12px; margin-top: 6px; }
+.ask__btns span { padding: 9px 26px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 600 23px/1.2 var(--f-t); color: var(--muted); }
+.ask__btns span:first-child { background: var(--purple); border-color: var(--purple); color: #fff; }
+.points { display: flex; flex-direction: column; gap: 30px; }
+.points li { display: grid; grid-template-columns: 66px 1fr; gap: 22px; align-items: center; font-size: 34px; line-height: 1.3; }
+.points .num { font-size: 64px; }
+/* Açıklamalı konuşma: solda mesaj, sağda o satırın anlattığı kural. */
+.talk { display: flex; flex-direction: column; gap: 28px; }
+.turn { display: grid; grid-template-columns: 1fr 540px; gap: 56px; align-items: center; }
+.turn .msg { max-width: 82%; }
+.turn .ask { justify-self: start; width: 82%; }
+.joined { justify-self: center; padding: 8px 22px; border-radius: 999px; border: 1px dashed #cbbfd8; font: 600 18px/1.3 var(--f-w); letter-spacing: 0.14em; color: var(--royal); }
+.note { font-size: 26px; line-height: 1.36; color: var(--muted); }
+.note .label { display: block; margin-bottom: 4px; color: var(--purple); }
 
 /* ---------- Tablolar ---------- */
 .rows { display: flex; flex-direction: column; }
@@ -258,6 +295,20 @@ dialog.ov::backdrop { background: rgba(8, 4, 20, 0.7); }
 .thumb .slide { position: absolute; left: 0; top: 0; right: auto; bottom: auto; width: 1920px; height: 1080px; transform-origin: 0 0; scale: var(--ts, 0.14); pointer-events: none; }
 .thumb [data-step] { opacity: 1; translate: none; }
 .ov__grid span { display: block; padding: 8px 4px 2px; font: 500 14px/1.3 var(--f-t); color: var(--on-dark); }
+/* Açık bir pencerenin altındaki sayfa kaymaz. */
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
+/* Ekran seçimi: birden çok ekran varken slaytların hangisine gideceği sorulur. */
+dialog.pick { width: min(640px, 94vw); }
+.pick h1 { margin-bottom: 10px; font: 700 26px/1.2 var(--f-d); }
+.pick p { margin-bottom: 20px; font: 500 16px/1.45 var(--f-t); color: var(--on-dark); }
+.pick__list { display: grid; gap: 10px; margin-bottom: 20px; }
+.pick button { min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; cursor: pointer; font: 600 17px/1.3 var(--f-t); text-align: left; }
+.pick button:hover { background: rgba(255, 255, 255, 0.1); }
+.pick__list button small { display: block; margin-top: 2px; font: 500 14px/1.3 var(--f-t); color: var(--on-dark-muted); }
+.tip { position: absolute; left: 50%; bottom: 76px; translate: -50% 0; max-width: 80vw; margin: 0; padding: 12px 20px; border-radius: 10px; background: rgba(20, 12, 33, 0.92); border: 1px solid rgba(255, 255, 255, 0.2); font: 600 16px/1.35 var(--f-t); color: #fff; }
+.tip[hidden] { display: none; }
 
 /* Konuşmacı ekranı (?presenter) */
 [data-mode="presenter"] body { overflow: auto; background: #120b1c; color: #fff; }
@@ -295,11 +346,14 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 /* Yazdırma (?print): her slayt bir sayfa */
 @page { size: 1920px 1080px; margin: 0; }
 [data-mode="print"] body { overflow: visible; background: #fff; }
-[data-mode="print"] .hud { display: none; }
+[data-mode="print"] .hud, [data-mode="print"] .sr { display: none; }
 [data-mode="print"] .deck { position: static; }
 [data-mode="print"] .stage { position: static; translate: none; scale: 1; height: auto; }
 [data-mode="print"] .slide { position: relative; inset: auto; width: 1920px; height: 1080px; break-after: page; }
+[data-mode="print"] .slide:last-of-type { break-after: auto; }
 [data-mode="print"] [data-step] { opacity: 1; translate: none; }
+/* Yazdırmada renk geçişli yazının kutusu ince bir çizgi olarak çıkıyor; düz renge döner. */
+[data-mode="print"] .hl-d { background: none; color: var(--hl-dark); }
 </style>
 </head>
 <body>
@@ -363,8 +417,23 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <p class="eyebrow">MAY 2025</p>
     <h2 class="h2"><span>We built our first MCP server</span><span class="hl">in three weeks.</span></h2>
   </div>
-  <p class="lead" style="max-width:1380px">It let any AI assistant search our flights, check a booking, look up the baggage allowance.</p>
-  <p class="rule" data-step="1">We had no idea how it would be used.<br><b>We built it anyway.</b></p>
+  <div class="split" style="--w:640px">
+    <div style="display:flex;flex-direction:column;gap:44px">
+      <p class="lead">It let any AI assistant search our flights, check a booking, look up the baggage allowance.</p>
+      <p class="rule" data-step="1">We had no idea how it would be used.<br><b>We built it anyway.</b></p>
+    </div>
+    <figure class="shot" aria-label="Illustration: a traveler asks an AI assistant for flights and the answer comes from Turkish Airlines.">
+      <div class="shot__bar">AN AI ASSISTANT<em>ILLUSTRATION</em></div>
+      <div class="shot__body">
+        <p class="msg me">Any direct flights from Istanbul to London this Friday?</p>
+        <div class="offer">
+          <span class="by">FROM TURKISH AIRLINES</span>
+          <div class="offer__row"><b>08:15 → 09:25</b><span>IST → LHR · Direct</span></div>
+          <div class="offer__row"><b>13:40 → 14:50</b><span>IST → LHR · Direct</span></div>
+        </div>
+      </div>
+    </figure>
+  </div>
   <p class="src">Turkish Airlines was one of the first airlines with an MCP server.</p>
   <aside class="notes" lang="tr">
     <p>Mayıs 2025. İlk MCP sunucumuzu yaptık. Üç hafta kadar sürdü.</p>
@@ -398,18 +467,18 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 <section class="slide dark" id="one-day" data-aurora="2" data-title="One day">
   <div class="head">
     <p class="eyebrow">OCTOBER 2026</p>
-    <h2 class="h2"><span>A new protocol came out.</span><span class="hl-d">The next day we had a first version.</span></h2>
+    <h2 class="h2"><span>A new protocol came out.</span><span class="hl-d">We built a first version in one day.</span></h2>
   </div>
   <div class="board">
     <div class="board__head"><span>AUTUMN 2026</span><span>PERSONAL AGENT PROTOCOL</span></div>
     <div class="board__row"><div class="flap"><b>0</b><b>6</b><em>OCT</em></div><p>Meta and Sierra announce the protocol. <span>Who is this agent, and who sent it?</span></p></div>
-    <div class="board__row" data-step="1"><div class="flap"><b>1</b><b>2</b><em>OCT</em></div><p>Draft 0.1 is published.</p></div>
+    <div class="board__row" data-step="1"><div class="flap"><b>0</b><b>9</b><em>OCT</em></div><p>Draft 0.1 is published.</p></div>
     <div class="board__row now" data-step="2"><div class="flap"><b>1</b><b>3</b><em>OCT</em></div><p>A first version is running at Turkish Airlines.</p></div>
   </div>
   <p class="rule" data-step="3">Again, we did not know what it would become.<br><b>You plant. You do not make it grow.</b></p>
   <aside class="notes" lang="tr">
     <p>Ekim 2026. Meta ve Sierra, Personal Agent Protocol'ü duyurdu. Kısaca şu soruya cevap veriyor: bu ajan kim ve onu kim gönderdi?</p>
-    <p>12 Ekim'de ilk taslak yayımlandı. Ertesi gün ilk sürümümüz çalışıyordu.</p>
+    <p>9 Ekim'de ilk taslak yayımlandı. 13 Ekim'de ilk sürümümüz çalışıyordu; yazması bir gün sürdü.</p>
     <p>İlk sunucu üç hafta sürmüştü. Bu kez ilk sürüm bir günde çıktı, çünkü sıfırdan başlamıyorduk.</p>
     <p>Ama yine aynı şey oldu: çalıştırdık ve bununla ne yapacağımızı bilmiyorduk. MCP'yi ilk yaptığımız günkü gibi.</p>
     <p>Ekersiniz. Yeşertmek sizin elinizde değildir.</p>
@@ -417,25 +486,41 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 </section>
 
 <!-- 06 -->
-<section class="slide" id="recording" data-title="Recording">
+<section class="slide" id="recording" data-title="The approval moment">
   <div class="head">
-    <p class="eyebrow">RECORDING</p>
+    <p class="eyebrow">WHAT IT LOOKS LIKE</p>
     <h2 class="h2"><span>A traveler asks her assistant.</span><span class="hl">The assistant asks us.</span></h2>
   </div>
-  <div class="demo">
-    <div>
-      <p class="bubble">Can I upgrade my Friday flight to London to business class?</p>
-      <p class="mut" style="margin-top:28px">Her assistant gets the offer from Turkish Airlines. Before paying, it stops and asks her.</p>
-    </div>
-    <figure>
-      <!-- When the recording is ready add: data-video="media/demo.mp4" data-poster="media/demo.jpg" -->
-      <div class="frame wait" id="demoFrame">The recording is shown at the talk.</div>
+  <div class="split">
+    <ol class="points">
+      <li><span class="num">1</span><p>She asks in her own words.</p></li>
+      <li data-step="1"><span class="num">2</span><p>Her assistant gets the offer from Turkish Airlines.</p></li>
+      <li data-step="2"><span class="num">3</span><p>Before paying, it stops and asks her.</p></li>
+    </ol>
+    <figure style="margin:0">
+      <!-- A drawn example, not a screenshot. For a real recording add: data-video="media/demo.mp4" data-poster="media/demo.jpg" -->
+      <div class="shot" id="demoFrame" role="img" aria-label="Illustration: a traveler asks her assistant about a business class upgrade, the assistant shows the Turkish Airlines offer, then asks her to approve before payment.">
+        <div class="shot__bar">HER ASSISTANT<em>ILLUSTRATION</em></div>
+        <div class="shot__body">
+          <p class="msg me">Can I upgrade my Friday flight to London to business class?</p>
+          <div class="offer" data-step="1">
+            <span class="by">FROM TURKISH AIRLINES</span>
+            <div class="offer__row"><div><b>Business upgrade</b><span>IST → LHR · Fri 4 Dec</span></div><strong>EUR 290</strong></div>
+          </div>
+          <div class="ask" data-step="2">
+            <span class="by">YOUR APPROVAL IS NEEDED</span>
+            <p>Go ahead with this upgrade for EUR 290?</p>
+            <small>You pay on turkishairlines.com.</small>
+            <div class="ask__btns"><span>Approve</span><span>Not now</span></div>
+          </div>
+        </div>
+      </div>
       <figcaption class="badge">RECORDED ON THE LIVE SYSTEM</figcaption>
     </figure>
   </div>
   <aside class="notes" lang="tr">
-    <p>O taslaktan ne çıktığını göstereyim.</p>
-    <p>Kayıtta bir yolcu, kullandığı yapay zeka asistanına Londra uçuşunu business class'a yükseltip yükseltemeyeceğini soruyor. Asistan teklifi bizden alıyor. Ödemeye gelince duruyor ve yolcuya soruyor.</p>
+    <p>O taslaktan ne çıktığını göstereyim. Ekrandaki bir çizim, ama akış gerçekte de böyle.</p>
+    <p>Bir yolcu, kullandığı yapay zeka asistanına Londra uçuşunu business class'a yükseltip yükseltemeyeceğini soruyor. Asistan teklifi bizden alıyor. Ödemeye gelince duruyor ve yolcuya soruyor.</p>
     <p>Yolcu sitemize girmedi, uygulamamızı açmadı. Bizimle konuşan, onun ajanıydı. Konuşmanın adı buradan geliyor.</p>
   </aside>
 </section>
@@ -607,18 +692,30 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 <!-- 14 -->
 <section class="slide" id="next" data-title="What comes next" style="gap:44px">
   <div class="head">
-    <p class="eyebrow">WHAT COMES NEXT</p>
-    <h2 class="h2"><span>Next, their agent</span><span class="hl">talks to our agent.</span></h2>
+    <p class="eyebrow">WHAT COMES NEXT · ILLUSTRATION</p>
+    <h2 class="h2"><span style="display:inline">Next, their agent</span> <span class="hl" style="display:inline">talks to our agent.</span></h2>
   </div>
-  <div class="path">
-    <div class="stop"><div class="stop__mark"></div><span class="label">DISCOVERY</span><h3>It finds our agent</h3><p>The same file can name the company's own agent and what it can help with.</p><span class="owner">AI to AI</span></div>
-    <div class="stop" data-step="1"><div class="stop__mark"></div><span class="label">CONVERSATION</span><h3>Our agent answers</h3><p>TK Assistant answers without sign-in and asks for it when needed.</p><span class="owner">AI to AI</span></div>
-    <div class="stop" data-step="2"><div class="stop__mark"></div><span class="label">HANDOFF</span><h3>A person steps in</h3><p>Either side can ask for a human. Each message says who wrote it.</p><span class="owner o2">A person joins</span></div>
-    <div class="stop is-now" data-step="3"><div class="stop__mark"></div><span class="label">APPROVAL</span><h3>The traveler decides</h3><p style="color:var(--text)">A message is never an approval. Paid steps wait for her yes.</p><span class="owner o3">The traveler</span></div>
+  <div class="talk" role="img" aria-label="Illustration of a conversation between a traveler's agent and TK Assistant: a question, a request to sign in, a person joining, and an approval that goes to the traveler.">
+    <div class="turn">
+      <p class="msg me"><span class="by">HER AGENT · AI</span>Can she use her miles to upgrade Friday's flight to London?</p>
+      <p class="note"><span class="label">DISCOVERY</span>The same file names our agent.</p>
+    </div>
+    <div class="turn" data-step="1">
+      <p class="msg ai"><span class="by">TK ASSISTANT · AI</span>Yes, she can. For her balance I need her to sign in.</p>
+      <p class="note"><span class="label">CONVERSATION</span>No sign-in until it is needed.</p>
+    </div>
+    <div class="turn" data-step="2">
+      <p class="joined">A PERSON AT TURKISH AIRLINES JOINED</p>
+      <p class="note"><span class="label">HANDOFF</span>Either side can ask for a person.</p>
+    </div>
+    <div class="turn" data-step="3">
+      <div class="ask"><span class="by">TO THE TRAVELER</span><p>Upgrade Friday's flight to Business with miles?</p><div class="ask__btns"><span>Approve</span><span>Not now</span></div></div>
+      <p class="note"><span class="label">APPROVAL</span>A message is never an approval.</p>
+    </div>
   </div>
-  <p class="rule" data-step="4">All of this is in version 1.0 of the protocol.<br><b>At Turkish Airlines it is not switched on yet.</b></p>
+  <p class="rule" data-step="4">All of this is in version 1.0 of the protocol. <b>At Turkish Airlines it is not switched on yet.</b></p>
   <aside class="notes" lang="tr">
-    <p>Buraya kadar anlattığım, ajanın bizim servislerimizi kullanmasıydı. Protokolde bir yol daha var: yolcunun ajanının bizim ajanımızla konuşması.</p>
+    <p>Buraya kadar anlattığım, ajanın bizim servislerimizi kullanmasıydı. Protokolde bir yol daha var: yolcunun ajanının bizim ajanımızla konuşması. Ekrandaki bir çizim; bizde henüz açık değil.</p>
     <p>TK Asistan'ı yolcularla konuşsun diye yaptık. Aynı asistan, yolcunun ajanıyla da konuşabilir.</p>
     <p>Nasıl olur? Keşif dosyamıza bir satır daha ekleriz: şirketin kendi ajanı burada, şu konularda yardımcı olur. Yolcunun ajanı onu bulur ve konuşmayı başlatır.</p>
     <p>Genel sorular için giriş gerekmez. Hesap gerektiğinde TK Asistan giriş ister.</p>
@@ -676,9 +773,10 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <button type="button" id="bPrev" aria-label="Previous" title="Previous (←)">←</button>
     <button type="button" id="bNext" aria-label="Next" title="Next (→)">→</button>
     <button type="button" id="bOv" title="Overview (O)">Slides</button>
-    <button type="button" id="bPv" title="Speaker view (P)">Notes</button>
-    <button type="button" id="bFs" title="Full screen (F)">Full screen</button>
+    <button type="button" id="bPv" title="Speaker view only (P)">Notes</button>
+    <button type="button" id="bFs" title="Present (F): full screen. With a second display, the speaker view opens on the other one.">Present</button>
   </div>
+  <p class="tip" id="tip" role="status" hidden></p>
   <div class="bar"><i></i></div>
 </div>
 <div class="sr" aria-live="polite" id="live"></div>
@@ -686,6 +784,13 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 <dialog class="ov" id="ov" aria-labelledby="ovT">
   <h2 id="ovT">SLIDES</h2>
   <div class="ov__grid" id="ovGrid"></div>
+</dialog>
+
+<dialog class="ov pick" id="scr" aria-labelledby="scrT" closedby="any">
+  <h1 id="scrT">Which display shows the slides?</h1>
+  <p>The slides go full screen there. The speaker view opens on another display.</p>
+  <div class="pick__list" id="scrList"></div>
+  <form method="dialog"><button>Cancel</button></form>
 </dialog>
 
 <div class="pv" id="pv" hidden>
@@ -865,15 +970,78 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     const v = document.createElement("video");
     Object.assign(v, { src: frame.dataset.video, poster: frame.dataset.poster || "", muted: true, loop: true, playsInline: true, controls: true, preload: "metadata" });
     v.setAttribute("aria-label", "Recording: a traveler asks an AI assistant about a business class upgrade; the assistant asks for approval before payment. No sound.");
-    frame.textContent = ""; frame.classList.remove("todo", "wait"); frame.classList.add("has-video"); frame.append(v);
+    frame.textContent = ""; frame.className = "frame has-video"; frame.removeAttribute("role"); frame.removeAttribute("aria-label"); frame.append(v);
+  }
+
+  // ---- Sunum modu ----
+  // F ya da "Present": slaytlar tam ekran olur. Bilgisayara ikinci bir ekran bağlıysa (yansıtma değil, genişletme)
+  // konuşmacı ekranı öbür ekranda kendiliğinden açılır. Bu, Window Management API ister (Chrome, Edge);
+  // öbür tarayıcılarda F yalnızca tam ekran yapar, konuşmacı ekranı P ile elle açılır.
+  let pvWin = null, pvAuto = false, scr = null, tipT;
+  const scrDlg = $("scr");
+  const tip = (m) => { const t = $("tip"); t.textContent = m; t.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => { t.hidden = true; }, 7000); };
+  const openPv = (on) => {
+    const at = on ? `left=${on.availLeft},top=${on.availTop},width=${on.availWidth},height=${on.availHeight}` : "width=1280,height=820";
+    pvWin = window.open(location.pathname + "?presenter#" + slides[cur].id, "alive-presenter", "popup," + at);
+    return pvWin;
+  };
+  const plainFs = () => root.requestFullscreen?.().catch(() => tip("Full screen was blocked. Press F again."));
+  const multi = () => "getScreenDetails" in window && screen.isExtended === true;
+  const getScr = async () => (scr ||= await window.getScreenDetails());
+  const same = (a, b) => a === b || (a.left === b.left && a.top === b.top && a.width === b.width && a.height === b.height);
+  // Seyirci ekranı: iki ekrandan yalnızca biri dizüstünün kendi ekranıysa dışarıdaki, değilse pencerenin durmadığı ekran.
+  const audienceOf = (d) => {
+    const ext = d.screens.filter((s) => !s.isInternal);
+    return (d.screens.length === 2 && ext.length === 1 ? ext[0] : d.screens.find((s) => !same(s, d.currentScreen))) || d.screens[0];
+  };
+  async function startOn(aud, d) {
+    const spk = d.screens.find((s) => same(s, d.currentScreen) && !same(s, aud)) || d.screens.find((s) => !same(s, aud));
+    // Sıra önemli: önce belirli bir ekranda tam ekran, sonra başka bir ekranda pencere. Tarayıcı tek tıklamayla ikisine ancak bu sırayla izin verir.
+    try { await root.requestFullscreen({ screen: aud }); } catch { return false; }
+    pvAuto = !!(spk && openPv(spk));
+    if (!pvAuto) tip("The speaker view was blocked. Press P to open it.");
+    return true;
+  }
+  function pickScreen(d) {
+    const list = $("scrList"), def = audienceOf(d);
+    list.textContent = "";
+    d.screens.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s.label || "Display " + (i + 1);
+      const sm = document.createElement("small");
+      sm.textContent = `${s.width} × ${s.height}` + (s.isInternal ? " · built-in" : "") + (same(s, d.currentScreen) ? " · this window is here" : "");
+      b.append(sm);
+      if (same(s, def)) b.autofocus = true;
+      b.onclick = async () => { scrDlg.close(); if (!(await startOn(s, d))) tip("Full screen was blocked. Press F again."); };
+      list.append(b);
+    });
+    scrDlg.showModal();
+  }
+  async function present() {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (!multi()) return plainFs();
+    let d;
+    try { d = await getScr(); } catch { return plainFs(); }
+    if (d.screens.length < 2) return plainFs();
+    // İki ekranda doğrudan başlar. İzin sorusu yeni yanıtlandıysa tıklama eskimiş olur; o zaman ekran seçimi yeni bir tıklama sağlar.
+    if (d.screens.length === 2 && (await startOn(audienceOf(d), d))) return;
+    pickScreen(d);
+  }
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement || !pvAuto) return;
+    pvAuto = false;
+    if (pvWin && !pvWin.closed) pvWin.close();
+  });
+  // İzin daha önce verildiyse ekran bilgisi baştan alınır; ilk F basışı beklemeden başlar.
+  if (MODE === "deck" && "getScreenDetails" in window && navigator.permissions) {
+    navigator.permissions.query({ name: "window-management" }).then((p) => { if (p.state === "granted" && screen.isExtended) getScr().catch(() => {}); }).catch(() => {});
   }
 
   // ---- Klavye, dokunma, düğmeler ----
-  const openPv = () => window.open(location.pathname + "?presenter#" + slides[cur].id, "alive-presenter", "width=1280,height=820");
-  const toggleFs = () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.().catch(() => {}));
   if (MODE !== "embed") {
     addEventListener("keydown", (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || ov.open) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || ov.open || scrDlg.open) return;
       const k = e.key;
       if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { if (e.target.closest?.("button, a, video")) return; e.preventDefault(); next(); }
       else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
@@ -882,12 +1050,12 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
       else if (MODE !== "deck") return;
       else if (k === "o" || k === "O") openOv();
       else if (k === "p" || k === "P") openPv();
-      else if (k === "f" || k === "F") toggleFs();
+      else if (k === "f" || k === "F") present();
       else if (k === "b" || k === "B" || k === ".") document.body.classList.toggle("blackout");
     });
   }
   if (MODE === "deck") {
-    $("bPrev").onclick = prev; $("bNext").onclick = next; $("bOv").onclick = openOv; $("bPv").onclick = openPv; $("bFs").onclick = toggleFs;
+    $("bPrev").onclick = prev; $("bNext").onclick = next; $("bOv").onclick = openOv; $("bPv").onclick = () => openPv(); $("bFs").onclick = present;
     document.querySelectorAll(".ctl button").forEach((b) => b.addEventListener("click", () => b.blur()));
     let hideT;
     addEventListener("pointermove", () => { $("hud").classList.add("show"); clearTimeout(hideT); hideT = setTimeout(() => $("hud").classList.remove("show"), 2500); });
