@@ -128,7 +128,8 @@ h3, .lead { text-wrap: balance; }
 .pass { position: absolute; right: 128px; top: 286px; width: 610px; rotate: -2deg; background: #fff; color: var(--text); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(8, 4, 20, 0.55); }
 .pass__head { display: flex; justify-content: space-between; padding: 20px 32px; background: linear-gradient(90deg, var(--royal), var(--purple)); font: 600 21px/1.3 var(--f-w); letter-spacing: 0.14em; color: #fff; }
 .pass__route { display: flex; align-items: center; gap: 24px; padding: 36px 32px 10px; font: 700 88px/1 var(--f-d); color: var(--ink); }
-.pass__route i { flex: 1; border-top: 3px dashed #cbbfd8; }
+.pass__route i { position: relative; flex: 1; border-top: 3px dashed #cbbfd8; }
+.pass__route .route__p svg { top: -25px; right: -23px; width: 46px; height: 46px; padding: 4px; box-shadow: 0 0 0 6px #fff; }
 .pass__fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px 32px 28px; }
 .pass__fields b, .pass__foot b { display: block; margin-top: 6px; font: 600 29px/1.25 var(--f-t); color: var(--text); }
 .pass__tear { border-top: 3px dashed var(--line); margin: 0 26px; }
@@ -156,7 +157,11 @@ h3, .lead { text-wrap: balance; }
 .shot__bar { display: flex; align-items: center; gap: 14px; padding: 15px 26px; background: var(--surface); border-bottom: 1px solid var(--line); font: 600 19px/1.3 var(--f-w); letter-spacing: 0.14em; color: var(--text); }
 .shot__bar::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); }
 .shot__bar em { margin-left: auto; font-style: normal; color: var(--muted); }
-.shot__body { display: flex; flex-direction: column; gap: 14px; padding: 22px 26px 26px; }
+/* Sohbet alanı sabit yükseklikte durur. İçerik sığmayınca gövde yukarı kayar (settle), üstte kalan solarak kaybolur. */
+.chat { height: var(--h, 441px); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 14px, #000 30px); mask-image: linear-gradient(to bottom, transparent 14px, #000 30px); }
+.chat__body { display: flex; flex-direction: column; gap: 14px; padding: 30px 26px 22px; }
+.chat [data-step] { opacity: 1; translate: none; transition: none; }
+.chat [data-step]:not(.on), .chat .gone { display: none; }
 .msg { max-width: 84%; padding: 14px 22px; border-radius: 20px; font-size: 26px; line-height: 1.34; }
 .msg.me { align-self: flex-end; justify-self: end; border-bottom-right-radius: 6px; background: var(--purple); color: #fff; }
 .msg.ai { align-self: flex-start; justify-self: start; border-bottom-left-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
@@ -169,12 +174,92 @@ h3, .lead { text-wrap: balance; }
 .offer__row b { display: block; font-weight: 600; color: var(--text); }
 .offer__row span { color: var(--muted); }
 .offer__row strong { font: 700 30px/1 var(--f-d); color: var(--ink); white-space: nowrap; }
-.ask { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 18px; border: 2px solid var(--purple); border-radius: 16px; background: #fbf7fc; font-size: 25px; line-height: 1.32; color: var(--text); }
+/* Rota çizgisi: kesik çizginin ortasında bir uçak. Kart gelirken uçak soldan ortaya uçar. */
+.offer__route { display: flex; align-items: center; gap: 18px; padding: 12px 20px 0; font: 700 38px/1 var(--f-d); color: var(--ink); }
+.offer__route + .offer__row { padding-top: 6px; }
+.route { position: relative; flex: 1; min-width: 90px; height: 30px; overflow: hidden; }
+.route::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; margin-top: -1.5px; border-top: 3px dashed #cbbfd8; }
+.route__p { position: absolute; inset: 0; translate: -50% 0; }
+.route__p svg { position: absolute; right: -15px; top: 0; width: 30px; height: 30px; padding: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px #fff; fill: var(--purple); }
+.leg { display: flex; align-items: center; gap: 16px; padding: 11px 20px; font-size: 23px; line-height: 1.3; color: var(--muted); }
+.leg + .leg { border-top: 1px solid var(--line); }
+.leg b { font: 700 30px/1.4 var(--f-d); color: var(--ink); }
+.leg .route { min-width: 70px; }
+.leg > span:last-child { white-space: nowrap; }
+/* Asistanın şirkete sorduğunu gösteren rozet: önce döner, sonra onay işaretine döner. */
+.call { align-self: flex-start; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 600 21px/1.3 var(--f-t); color: var(--muted); }
+.call__ic { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); }
+.call__ic svg { width: 17px; height: 17px; color: #fff; }
+.call__ic::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; background: conic-gradient(var(--purple) 0 68%, transparent 0); -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+.typing { align-self: flex-start; display: flex; gap: 9px; padding: 20px 24px; border-radius: 20px; border-bottom-left-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
+.typing i { width: 12px; height: 12px; border-radius: 50%; background: #a9a3b8; }
+.ask { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 18px; border: 2px solid var(--purple); border-radius: 16px; background: #fbf7fc; font-size: 25px; line-height: 1.32; color: var(--text); }
+.ask::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--pink); opacity: 0; pointer-events: none; }
 .ask .by { margin: 0; color: var(--purple); }
 .ask small { font-size: 21px; color: var(--muted); }
-.ask__btns { display: flex; gap: 12px; margin-top: 6px; }
+.ask__foot { position: relative; display: grid; align-items: center; margin-top: 6px; }
+.ask__foot > * { grid-area: 1 / 1; }
+.ask__btns { display: flex; gap: 12px; }
 .ask__btns span { padding: 9px 26px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 600 23px/1.2 var(--f-t); color: var(--muted); }
 .ask__btns span:first-child { background: var(--purple); border-color: var(--purple); color: #fff; }
+.ask__foot:has(.ask__ok.on) .ask__btns { visibility: hidden; }
+.ask__ok { display: flex; align-items: center; gap: 12px; font: 600 25px/1.2 var(--f-t); color: #12804a; }
+.ask__ok svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--green); color: #fff; }
+.w { display: inline-block; }
+/* [data-step] eklenmiş seçici: yazdırma ve önizleme kurallarındaki opacity: 1'in üstünde kalır. */
+.chat .tap[data-step] { position: absolute; left: 40px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 2px rgba(95, 33, 103, 0.25); opacity: 0; pointer-events: none; }
+/* Yazma alanı: soru önce burada yazılır, sonra balon olarak gönderilir. */
+.composer { display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-top: 1px solid var(--line); }
+.composer__box { position: relative; flex: 1; height: 44px; padding: 0 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); font-size: 23px; line-height: 42px; color: #9a95a8; overflow: hidden; }
+.composer .composer__t[data-step] { position: absolute; left: 22px; top: 0; opacity: 0; translate: none; transition: none; white-space: nowrap; color: var(--text); }
+.composer__send { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--purple); }
+.composer__send svg { width: 22px; height: 22px; color: #fff; }
+
+/* Hareket: yalnızca ileri gidilirken o adımda açılan parçalar (.now) oynar; hepsi birkaç saniyede biter ve son durumda kalır. */
+@media (prefers-reduced-motion: no-preference) {
+  .chat__body { transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .chat .now { animation: chat-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both; }
+  .chat .msg.me.now { transform-origin: 100% 100%; animation-name: chat-pop; }
+  .composer__t.now { animation: type 1.05s linear both; }
+  .composer__box:has(.composer__t.now) .composer__ph { animation: ph 1.05s step-end both; }
+  .typing.now i { animation: dot 1.2s ease-in-out 4 both; --sg: 150ms; }
+  .call.now .call__ic { animation: ic-bg 1.05s step-end var(--d, 0s) both; }
+  .call.now .call__ic::before { animation: ic-spin 1.05s linear var(--d, 0s) both; }
+  .call.now .call__ic svg { animation: chat-pop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--d, 0s) + 1s) both; }
+  .now .route__p { animation: fly 1.2s cubic-bezier(0.3, 0.6, 0.3, 1) calc(var(--d, 0s) + 0.3s) both; }
+  .offer.now .leg { animation: chat-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; --o: 0.1s; --sg: 150ms; }
+  .offer.now .leg .route__p { animation-delay: calc(var(--d, 0s) + 0.6s); }
+  .now .w { animation: w-in 0.3s ease-out both; --o: 0.25s; --sg: 55ms; }
+  .ask.now::after, .turn.now .ask::after { animation: ring 1.1s ease-out calc(var(--d, 0s) + 0.35s) 2; }
+  .tap.now { animation: tap 0.75s ease-out 0.25s both; }
+  .ask__foot:has(.ask__ok.now) .ask__btns { animation: gone 0.2s linear 0.7s both; }
+  .ask__foot:has(.ask__ok.now) .ask__btns span:first-child { animation: press 0.3s ease 0.35s; }
+  .turn.now .note { animation: chat-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s both; }
+  .turn.now .joined { animation: chat-pop 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) 0.15s both; }
+  .board__row.now .flap b { animation: flap 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) both; --o: 0.1s; --sg: 90ms; }
+  [data-mode="deck"] .stage > .cover .pass { animation: pass-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+  [data-mode="deck"] .stage > .cover .pass .route__p { animation: fly 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) 0.9s both; }
+  /* Sıralı gecikme: kardeşler arasındaki sıra numarası kadar bekler. sibling-index() yoksa JS --sibling-index yazar. */
+  .typing.now i, .offer.now .leg, .now .w, .board__row.now .flap b { animation-delay: calc(var(--d, 0s) + var(--o, 0s) + var(--sibling-index) * var(--sg)); }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .typing.now i, .offer.now .leg, .now .w, .board__row.now .flap b { animation-delay: calc(var(--d, 0s) + var(--o, 0s) + sibling-index() * var(--sg)); }
+  }
+}
+@keyframes chat-in { from { opacity: 0; translate: 0 18px; } }
+@keyframes chat-pop { from { opacity: 0; scale: 0.9; } }
+@keyframes w-in { from { opacity: 0; translate: 0 6px; } }
+@keyframes dot { 0%, 60%, 100% { translate: 0 0; opacity: 0.55; } 30% { translate: 0 -8px; opacity: 1; } }
+@keyframes type { 0% { opacity: 1; clip-path: inset(0 100% 0 0); animation-timing-function: steps(28, end); } 80% { opacity: 1; clip-path: inset(0); } 94% { opacity: 1; clip-path: inset(0); } 100% { opacity: 0; clip-path: inset(0); } }
+@keyframes ph { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ic-bg { from { background-color: transparent; } 94% { background-color: var(--green); } }
+@keyframes ic-spin { from { opacity: 1; rotate: 0turn; } 93% { opacity: 1; } to { opacity: 0; rotate: 2turn; } }
+@keyframes fly { from { translate: -100% 0; } }
+@keyframes ring { from { opacity: 0.75; scale: 1; } to { opacity: 0; scale: 1.035 1.14; } }
+@keyframes tap { 0% { opacity: 0; scale: 0.35; } 35% { opacity: 1; scale: 0.8; } 100% { opacity: 0; scale: 1.5; } }
+@keyframes gone { from { visibility: visible; opacity: 1; } to { visibility: hidden; opacity: 0; } }
+@keyframes press { 50% { scale: 0.93; } }
+@keyframes flap { 0% { scale: 1 0.04; opacity: 0.4; } 70% { scale: 1 1.05; opacity: 1; } }
+@keyframes pass-in { from { opacity: 0; translate: 70px -36px; rotate: 5deg; } }
 .points { display: flex; flex-direction: column; gap: 30px; }
 .points li { display: grid; grid-template-columns: 66px 1fr; gap: 22px; align-items: center; font-size: 34px; line-height: 1.3; }
 .points .num { font-size: 64px; }
@@ -287,14 +372,14 @@ h3, .lead { text-wrap: balance; }
 /* Genel bakış */
 dialog.ov { width: min(1500px, 94vw); max-height: 90vh; padding: 28px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; background: #140c21; color: #fff; }
 dialog.ov::backdrop { background: rgba(8, 4, 20, 0.7); }
-.ov h2 { font: 600 16px/1 var(--f-w); letter-spacing: 0.14em; margin-bottom: 20px; color: var(--hl-dark); }
+.ov > h2 { font: 600 16px/1 var(--f-w); letter-spacing: 0.14em; margin-bottom: 20px; color: var(--hl-dark); }
 .ov__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 16px; }
 .ov__grid button { padding: 0; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; text-align: left; }
 .ov__grid button[aria-current="true"] { border-color: var(--sky); }
 .thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; }
 .thumb .slide { position: absolute; left: 0; top: 0; right: auto; bottom: auto; width: 1920px; height: 1080px; transform-origin: 0 0; scale: var(--ts, 0.14); pointer-events: none; }
 .thumb [data-step] { opacity: 1; translate: none; }
-.ov__grid span { display: block; padding: 8px 4px 2px; font: 500 14px/1.3 var(--f-t); color: var(--on-dark); }
+.ov__grid button > span { display: block; padding: 8px 4px 2px; font: 500 14px/1.3 var(--f-t); color: var(--on-dark); }
 /* Açık bir pencerenin altındaki sayfa kaymaz. */
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
@@ -357,6 +442,13 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 </style>
 </head>
 <body>
+<!-- Çizimlerde kullanılan küçük simgeler -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.4 10.7h15.2c2.3 0 4.4.7 4.4 1.3s-2.1 1.3-4.4 1.3H2.4zM13.4 10.9 8.6 3h2.3l6.4 7.9zM13.4 13.1 8.6 21h2.3l6.4-7.9zM5 10.9 2.8 7.4h1.7l3.2 3.5zM5 13.1l-2.2 3.5h1.7l3.2-3.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
 <main class="deck" id="deck" tabindex="-1" aria-roledescription="slide deck" aria-label="Your customer is now an agent">
 <div class="stage" id="stage">
 
@@ -373,7 +465,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <div class="who"><strong>Ekrem Kenter</strong><span>Digital Lab Lead · Turkish Technology</span></div>
   <div class="pass" aria-hidden="true">
     <div class="pass__head"><span>BOARDING PASS</span><span>PERSONAL AGENT</span></div>
-    <div class="pass__route"><span>IST</span><i></i><span>LHR</span></div>
+    <div class="pass__route"><span>IST</span><i><span class="route__p"><svg><use href="#i-plane"/></svg></span></i><span>LHR</span></div>
     <div class="pass__fields">
       <div><span class="label">NAME</span><b>A. Yılmaz</b></div>
       <div><span class="label">BOOKED BY</span><b>Her agent</b></div>
@@ -417,21 +509,27 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <p class="eyebrow">MAY 2025</p>
     <h2 class="h2"><span>We built our first MCP server</span><span class="hl">in three weeks.</span></h2>
   </div>
-  <div class="split" style="--w:640px">
+  <div class="split" style="--w:760px">
     <div style="display:flex;flex-direction:column;gap:44px">
       <p class="lead">It let any AI assistant search our flights, check a booking, look up the baggage allowance.</p>
       <p class="rule" data-step="1">We had no idea how it would be used.<br><b>We built it anyway.</b></p>
     </div>
-    <figure class="shot" aria-label="Illustration: a traveler asks an AI assistant for flights and the answer comes from Turkish Airlines.">
+    <!-- Çizim. Uçuş numaraları ve saatler 4 Aralık 2026 Cuma tarifesinden. -->
+    <figure class="shot" role="img" aria-label="Illustration: a traveler asks an AI assistant for direct flights to London. The assistant asks Turkish Airlines and shows two flights, TK 1979 at 08:40 and TK 1985 at 13:55.">
       <div class="shot__bar">AN AI ASSISTANT<em>ILLUSTRATION</em></div>
-      <div class="shot__body">
-        <p class="msg me">Any direct flights from Istanbul to London this Friday?</p>
-        <div class="offer">
-          <span class="by">FROM TURKISH AIRLINES</span>
-          <div class="offer__row"><b>08:15 → 09:25</b><span>IST → LHR · Direct</span></div>
-          <div class="offer__row"><b>13:40 → 14:50</b><span>IST → LHR · Direct</span></div>
+      <div class="chat" style="--h:441px">
+        <div class="chat__body">
+          <p class="msg me" data-step="0" style="--d:1.1s">Direct flights to London this Friday?</p>
+          <p class="call" data-step="0" style="--d:1.6s"><i class="call__ic"><svg><use href="#i-check"/></svg></i>Asking Turkish Airlines</p>
+          <div class="offer" data-step="0" style="--d:2.7s">
+            <span class="by">FROM TURKISH AIRLINES · IST → LHR · FRI 4 DEC</span>
+            <div class="leg"><b>08:40</b><span class="route"><i class="route__p"><svg><use href="#i-plane"/></svg></i></span><b>09:45</b><span>TK 1979 · Direct</span></div>
+            <div class="leg"><b>13:55</b><span class="route"><i class="route__p"><svg><use href="#i-plane"/></svg></i></span><b>14:55</b><span>TK 1985 · Direct</span></div>
+          </div>
+          <p class="msg ai stream" data-step="0" style="--d:3.6s">Three more leave later that day.</p>
         </div>
       </div>
+      <div class="composer"><div class="composer__box"><span class="composer__ph">Message</span><span class="composer__t" data-step="0">Direct flights to London this Friday?</span></div><i class="composer__send"><svg><use href="#i-up"/></svg></i></div>
     </figure>
   </div>
   <p class="src">Turkish Airlines was one of the first airlines with an MCP server.</p>
@@ -471,7 +569,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </div>
   <div class="board">
     <div class="board__head"><span>AUTUMN 2026</span><span>PERSONAL AGENT PROTOCOL</span></div>
-    <div class="board__row"><div class="flap"><b>0</b><b>6</b><em>OCT</em></div><p>Meta and Sierra announce the protocol. <span>Who is this agent, and who sent it?</span></p></div>
+    <div class="board__row" data-step="0"><div class="flap"><b>0</b><b>6</b><em>OCT</em></div><p>Meta and Sierra announce the protocol. <span>Who is this agent, and who sent it?</span></p></div>
     <div class="board__row" data-step="1"><div class="flap"><b>0</b><b>9</b><em>OCT</em></div><p>Draft 0.1 is published.</p></div>
     <div class="board__row now" data-step="2"><div class="flap"><b>1</b><b>3</b><em>OCT</em></div><p>A first version is running at Turkish Airlines.</p></div>
   </div>
@@ -496,24 +594,35 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
       <li><span class="num">1</span><p>She asks in her own words.</p></li>
       <li data-step="1"><span class="num">2</span><p>Her assistant gets the offer from Turkish Airlines.</p></li>
       <li data-step="2"><span class="num">3</span><p>Before paying, it stops and asks her.</p></li>
+      <li data-step="3"><span class="num">4</span><p>She approves, then pays on our site.</p></li>
     </ol>
     <figure style="margin:0">
-      <!-- A drawn example, not a screenshot. For a real recording add: data-video="media/demo.mp4" data-poster="media/demo.jpg" -->
-      <div class="shot" id="demoFrame" role="img" aria-label="Illustration: a traveler asks her assistant about a business class upgrade, the assistant shows the Turkish Airlines offer, then asks her to approve before payment.">
+      <!-- A drawn example, not a screenshot. The flight is from the real timetable; the price is made up. For a real recording add: data-video="media/demo.mp4" data-poster="media/demo.jpg" -->
+      <div class="shot" id="demoFrame" role="img" aria-label="Illustration: a traveler asks her assistant about a business class upgrade. The assistant asks Turkish Airlines, shows the offer, then asks her to approve before payment. She approves.">
         <div class="shot__bar">HER ASSISTANT<em>ILLUSTRATION</em></div>
-        <div class="shot__body">
-          <p class="msg me">Can I upgrade my Friday flight to London to business class?</p>
-          <div class="offer" data-step="1">
-            <span class="by">FROM TURKISH AIRLINES</span>
-            <div class="offer__row"><div><b>Business upgrade</b><span>IST → LHR · Fri 4 Dec</span></div><strong>EUR 290</strong></div>
-          </div>
-          <div class="ask" data-step="2">
-            <span class="by">YOUR APPROVAL IS NEEDED</span>
-            <p>Go ahead with this upgrade for EUR 290?</p>
-            <small>You pay on turkishairlines.com.</small>
-            <div class="ask__btns"><span>Approve</span><span>Not now</span></div>
+        <div class="chat" style="--h:441px">
+          <div class="chat__body">
+            <p class="msg me" data-step="0" style="--d:1.1s">Can I upgrade Friday's London flight to business?</p>
+            <p class="typing" data-step="0" data-until="1" style="--d:1.7s"><i></i><i></i><i></i></p>
+            <p class="call" data-step="1"><i class="call__ic"><svg><use href="#i-check"/></svg></i>Asking Turkish Airlines</p>
+            <div class="offer" data-step="1" style="--d:1.15s">
+              <span class="by">FROM TURKISH AIRLINES</span>
+              <div class="offer__route"><b>IST</b><span class="route"><i class="route__p"><svg><use href="#i-plane"/></svg></i></span><b>LHR</b></div>
+              <div class="offer__row"><div><b>Business upgrade</b><span>TK 1979 · Fri 4 Dec · 08:40</span></div><strong>EUR 290</strong></div>
+            </div>
+            <div class="ask" data-step="2">
+              <span class="by">YOUR APPROVAL IS NEEDED</span>
+              <p class="stream">Go ahead with this upgrade for EUR 290?</p>
+              <small>You pay on turkishairlines.com.</small>
+              <div class="ask__foot">
+                <div class="ask__btns"><span>Approve</span><span>Not now</span></div>
+                <p class="ask__ok" data-step="3" style="--d:0.85s"><svg><use href="#i-check"/></svg>Approved by you</p>
+                <i class="tap" data-step="3"></i>
+              </div>
+            </div>
           </div>
         </div>
+        <div class="composer"><div class="composer__box"><span class="composer__ph">Message</span><span class="composer__t" data-step="0">Can I upgrade Friday's London flight to business?</span></div><i class="composer__send"><svg><use href="#i-up"/></svg></i></div>
       </div>
       <figcaption class="badge">RECORDED ON THE LIVE SYSTEM</figcaption>
     </figure>
@@ -521,6 +630,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <aside class="notes" lang="tr">
     <p>O taslaktan ne çıktığını göstereyim. Ekrandaki bir çizim, ama akış gerçekte de böyle.</p>
     <p>Bir yolcu, kullandığı yapay zeka asistanına Londra uçuşunu business class'a yükseltip yükseltemeyeceğini soruyor. Asistan teklifi bizden alıyor. Ödemeye gelince duruyor ve yolcuya soruyor.</p>
+    <p>Yolcu onaylıyor, ödemeyi de bizim sitemizde yapıyor.</p>
     <p>Yolcu sitemize girmedi, uygulamamızı açmadı. Bizimle konuşan, onun ajanıydı. Konuşmanın adı buradan geliyor.</p>
   </aside>
 </section>
@@ -696,12 +806,12 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <h2 class="h2"><span style="display:inline">Next, their agent</span> <span class="hl" style="display:inline">talks to our agent.</span></h2>
   </div>
   <div class="talk" role="img" aria-label="Illustration of a conversation between a traveler's agent and TK Assistant: a question, a request to sign in, a person joining, and an approval that goes to the traveler.">
-    <div class="turn">
-      <p class="msg me"><span class="by">HER AGENT · AI</span>Can she use her miles to upgrade Friday's flight to London?</p>
+    <div class="turn" data-step="0">
+      <p class="msg me stream"><span class="by">HER AGENT · AI</span>Can she use her miles to upgrade Friday's flight to London?</p>
       <p class="note"><span class="label">DISCOVERY</span>The same file names our agent.</p>
     </div>
     <div class="turn" data-step="1">
-      <p class="msg ai"><span class="by">TK ASSISTANT · AI</span>Yes, she can. For her balance I need her to sign in.</p>
+      <p class="msg ai stream"><span class="by">TK ASSISTANT · AI</span>Yes, she can. For her balance I need her to sign in.</p>
       <p class="note"><span class="label">CONVERSATION</span>No sign-in until it is needed.</p>
     </div>
     <div class="turn" data-step="2">
@@ -709,7 +819,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
       <p class="note"><span class="label">HANDOFF</span>Either side can ask for a person.</p>
     </div>
     <div class="turn" data-step="3">
-      <div class="ask"><span class="by">TO THE TRAVELER</span><p>Upgrade Friday's flight to Business with miles?</p><div class="ask__btns"><span>Approve</span><span>Not now</span></div></div>
+      <div class="ask"><span class="by">TO THE TRAVELER</span><p class="stream">Upgrade Friday's flight to Business with miles?</p><div class="ask__btns" style="margin-top:6px"><span>Approve</span><span>Not now</span></div></div>
       <p class="note"><span class="label">APPROVAL</span>A message is never an approval.</p>
     </div>
   </div>
@@ -826,10 +936,45 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 
   let cur = Math.max(0, slides.findIndex((s) => "#" + s.id === location.hash));
   let step = 0;
+  let fwd = true;
+
+  // ---- Canlı çizimler ----
+  // Sohbet sığmadığında gövde yukarı kayar, en yeni mesaj hep görünür. snap: geçişsiz, hemen.
+  const settle = (el, snap) => el.querySelectorAll(".chat").forEach((c) => {
+    const b = c.firstElementChild;
+    if (snap) b.style.transition = "none";
+    b.style.translate = `0 ${Math.min(0, c.clientHeight - b.offsetHeight)}px`;
+    if (snap) { void b.offsetHeight; b.style.transition = ""; }
+  });
+  // Bütün adımları açık, durağan gösterir: yazdırma ve küçük önizlemeler için.
+  const showAll = (el) => {
+    el.querySelectorAll("[data-step]").forEach((e) => { e.classList.add("on"); e.classList.remove("now"); });
+    el.querySelectorAll("[data-until]").forEach((e) => e.classList.add("gone"));
+  };
+  // Akan yazı: kelimeler tek tek belirir. Her kelime bir span olur, aradaki boşluk metin olarak kalır.
+  stage.querySelectorAll(".stream").forEach((el) => {
+    [...el.childNodes].filter((n) => n.nodeType === 3 && n.data.trim()).forEach((n) => {
+      const f = document.createDocumentFragment();
+      n.data.split(/(\s+)/).forEach((t) => {
+        if (!t.trim()) return f.append(t);
+        const w = document.createElement("span");
+        w.className = "w"; w.textContent = t;
+        f.append(w);
+      });
+      n.replaceWith(f);
+    });
+  });
+  // sibling-index() olmayan tarayıcıda sıra numarası elle yazılır.
+  if (!CSS.supports("animation-delay: calc(sibling-index() * 0.1s)")) {
+    stage.querySelectorAll(".w, .typing > i, .offer > .leg, .flap > b").forEach((e) => e.style.setProperty("--sibling-index", [...e.parentNode.children].indexOf(e) + 1));
+  }
 
   // ---- Yazdırma: bütün slaytlar alt alta ----
   if (MODE === "print") {
     slides.forEach((s) => { s.hidden = false; });
+    showAll(stage);
+    settle(stage, true);
+    document.fonts?.ready.then(() => settle(stage, true));
     return;
   }
 
@@ -865,7 +1010,15 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     $("fin").hidden = !fin;
     slides.forEach((s, i) => { s.hidden = i !== showI; });
     const s = slides[showI];
-    s.querySelectorAll("[data-step]").forEach((e) => e.classList.toggle("on", +e.dataset.step <= showStep));
+    // .now: ileri gidilirken tam bu adımda açılan parçalar. Giriş hareketi yalnızca bunlarda oynar.
+    const play = fwd && !NEXT;
+    s.querySelectorAll("[data-step]").forEach((e) => {
+      const n = +e.dataset.step;
+      e.classList.toggle("on", n <= showStep);
+      e.classList.toggle("now", play && n === showStep);
+    });
+    s.querySelectorAll("[data-until]").forEach((e) => e.classList.toggle("gone", showStep >= +e.dataset.until));
+    settle(s, entered);
     slides.forEach((x, i) => x.querySelectorAll("video").forEach((v) => { if (i === showI && MODE === "deck") v.play().catch(() => {}); else v.pause(); }));
     if (entered) s.querySelectorAll(".count").forEach(countUp);
     if (MODE === "deck") {
@@ -887,6 +1040,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     const changed = i !== cur;
     const moved = changed || st !== step;
     const dir = i >= cur ? "forward" : "backward";
+    fwd = i > cur || (i === cur && st >= step);
     // Durum hemen güncellenir, geçiş yalnızca çizimi sarar: art arda basılan tuşlar eski duruma göre hesaplanmaz.
     cur = i; step = st;
     const update = () => render(changed);
@@ -949,6 +1103,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
         c.hidden = false; c.removeAttribute("id"); c.setAttribute("aria-hidden", "true"); c.inert = true;
         c.querySelectorAll(".notes, video").forEach((n) => n.remove());
         c.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+        showAll(c);
         th.append(c);
         const cap = document.createElement("span");
         cap.textContent = `${pad(i + 1)} · ${s.dataset.title}`;
@@ -960,6 +1115,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     [...grid.children].forEach((b, i) => b.setAttribute("aria-current", i === cur ? "true" : "false"));
     ov.showModal();
     grid.style.setProperty("--ts", grid.querySelector(".thumb").clientWidth / 1920);
+    settle(grid, true);
     grid.children[cur].focus();
   }
   ov.addEventListener("click", (e) => { if (e.target === ov) ov.close(); });
@@ -1074,6 +1230,8 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   addEventListener("resize", fit);
   fit();
   render(true);
+  // Yazı tipleri yüklenince yükseklikler değişir; sohbet yeniden yerine oturur.
+  document.fonts?.ready.then(() => settle(stage, true));
   if (MODE === "embed") send({ t: "hello" });
 })();
 </script>
