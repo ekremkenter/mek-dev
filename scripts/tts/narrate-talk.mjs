@@ -37,8 +37,8 @@ const SAY = {
     ["Poppy", "Popi"],
     ["MCP", "em si pi"],
     ["WebMCP", "Web em si pi"],
-    ["AJet", "Ey Cet"],
-    ["ajet.com", "ey cet nokta kom"],
+    ["AJet", "A Jet"], // said the Turkish way, "a jet"; "Ey Cet" was wrong
+    ["ajet.com", "a jet nokta kom"],
     ["Chrome", "Krom"],
     ["Adobe", "Adobi"],
     ["OpenAPI", "opın ey pi ay"],
@@ -62,8 +62,7 @@ const SAY = {
     ["2025", "iki bin yirmi beş"],
     ["2026", "iki bin yirmi altı"],
     ["yüzde 539", "yüzde beş yüz otuz dokuz"],
-    ["14 araç", "on dört araç"],
-    ["38'e", "otuz sekize"],
+    ["38 araç", "otuz sekiz araç"],
     ["9 Ekim", "dokuz Ekim"],
     ["13 Ekim", "on üç Ekim"],
     ["13 Kasım", "on üç Kasım"],
@@ -248,6 +247,8 @@ for (const lang of langs) {
 
     mkdirSync(CACHE_DIR, { recursive: true });
     const raw = join(CACHE_DIR, `${lang}-${slide.id}-${hash}.${local ? "aiff" : "mp3"}`);
+    // --force asks for a new take: the cached take and its word timings go first
+    if (force) for (const f of [raw, join(CACHE_DIR, `${file}.words.json`)]) rmSync(f, { force: true });
     if (!existsSync(raw)) {
       if (local) {
         execFileSync("say", ["-v", LOCAL_VOICE[lang], "-o", raw, text]);
