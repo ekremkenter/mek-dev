@@ -9,15 +9,15 @@ window.NARRATION = {
    "steps": ",,,"
   },
   "three-weeks": {
-   "src": "audio/tr-three-weeks-9660df2259.mp3",
-   "seconds": 31,
+   "src": "audio/tr-three-weeks-63f7de656a.mp3",
+   "seconds": 36.4,
    "cues": [
     [
      1,
-     19.3
+     24.3
     ]
    ],
-   "hash": "9660df2259",
+   "hash": "63f7de656a",
    "steps": ",,,1"
   },
   "waiting": {
@@ -117,24 +117,28 @@ window.NARRATION = {
    "steps": ",,1,2,3,"
   },
   "benefit": {
-   "src": "audio/tr-benefit-f49b8309ff.mp3",
-   "seconds": 39.9,
+   "src": "audio/tr-benefit-03ce125ce0.mp3",
+   "seconds": 46.2,
    "cues": [
     [
      1,
-     16.1
+     15.9
     ],
     [
      2,
-     19.8
+     19.6
     ],
     [
      3,
-     27.7
+     27.6
+    ],
+    [
+     4,
+     34.2
     ]
    ],
-   "hash": "f49b8309ff",
-   "steps": ",,,1,2,3,"
+   "hash": "03ce125ce0",
+   "steps": ",,,1,2,3,4,"
   },
   "aesthetics": {
    "src": "audio/tr-aesthetics-85d98793f2.mp3",
@@ -153,23 +157,23 @@ window.NARRATION = {
    "steps": ",,,,1,2"
   },
   "protocol": {
-   "src": "audio/tr-protocol-f9b3ade304.mp3",
-   "seconds": 53.6,
+   "src": "audio/tr-protocol-6b64aecf98.mp3",
+   "seconds": 55.4,
    "cues": [
     [
      1,
-     14.6
+     18.1
     ],
     [
      2,
-     28.9
+     30.8
     ],
     [
      3,
-     35.5
+     38
     ]
    ],
-   "hash": "f9b3ade304",
+   "hash": "6b64aecf98",
    "steps": ",,1,2,3,"
   },
   "difference": {
@@ -182,7 +186,7 @@ window.NARRATION = {
     ],
     [
      2,
-     18.3
+     18.2
     ]
    ],
    "hash": "3122cf008b",
@@ -230,7 +234,7 @@ window.NARRATION = {
     ],
     [
      4,
-     51.2
+     47.8
     ]
    ],
    "hash": "5db437deaf",
@@ -262,6 +266,74 @@ window.NARRATION = {
    "cues": [],
    "hash": "b50a008d6f",
    "steps": ",,,,"
+  },
+  "shift": {
+   "src": "audio/tr-shift-e4969edaf4.mp3",
+   "seconds": 36.3,
+   "cues": [
+    [
+     1,
+     14.2
+    ],
+    [
+     2,
+     20.3
+    ]
+   ],
+   "hash": "e4969edaf4",
+   "steps": ",1,2,"
+  },
+  "try": {
+   "src": "audio/tr-try-5f89ec91cb.mp3",
+   "seconds": 17.2,
+   "cues": [
+    [
+     1,
+     8
+    ]
+   ],
+   "hash": "5f89ec91cb",
+   "steps": ",1,"
+  },
+  "webmcp": {
+   "src": "audio/tr-webmcp-737f4a7132.mp3",
+   "seconds": 56.7,
+   "cues": [
+    [
+     1,
+     16.8
+    ],
+    [
+     2,
+     32.4
+    ]
+   ],
+   "hash": "737f4a7132",
+   "steps": ",,1,2,,"
+  },
+  "voice": {
+   "src": "audio/tr-voice-3ba52752ab.mp3",
+   "seconds": 52.3,
+   "cues": [
+    [
+     1,
+     16.7
+    ],
+    [
+     2,
+     20.9
+    ],
+    [
+     3,
+     26
+    ],
+    [
+     4,
+     39.3
+    ]
+   ],
+   "hash": "3ba52752ab",
+   "steps": ",,1,2,3,,4"
   }
  },
  "en": {
@@ -273,15 +345,15 @@ window.NARRATION = {
    "steps": ",,,"
   },
   "three-weeks": {
-   "src": "audio/en-three-weeks-c811eec083.mp3",
-   "seconds": 28.6,
+   "src": "audio/en-three-weeks-6ad4596245.mp3",
+   "seconds": 33.4,
    "cues": [
     [
      1,
-     18.1
+     22.9
     ]
    ],
-   "hash": "c811eec083",
+   "hash": "6ad4596245",
    "steps": ",,,1"
   },
   "waiting": {
@@ -290,7 +362,7 @@ window.NARRATION = {
    "cues": [
     [
      1,
-     1.7
+     1.8
     ],
     [
      2,
@@ -330,7 +402,7 @@ window.NARRATION = {
    "cues": [
     [
      1,
-     11.8
+     11.7
     ],
     [
      2,
@@ -350,7 +422,7 @@ window.NARRATION = {
    "cues": [
     [
      1,
-     6.1
+     6
     ],
     [
      2,
@@ -366,11 +438,11 @@ window.NARRATION = {
    "cues": [
     [
      1,
-     7.3
+     7.4
     ],
     [
      2,
-     13.4
+     13.5
     ],
     [
      3,
@@ -381,24 +453,28 @@ window.NARRATION = {
    "steps": ",,1,2,3,"
   },
   "benefit": {
-   "src": "audio/en-benefit-d1513ff350.mp3",
-   "seconds": 43.8,
+   "src": "audio/en-benefit-d2308e8637.mp3",
+   "seconds": 49.8,
    "cues": [
     [
      1,
-     18.9
+     18.5
     ],
     [
      2,
-     22.6
+     22.1
     ],
     [
      3,
-     30.2
+     29.5
+    ],
+    [
+     4,
+     36.4
     ]
    ],
-   "hash": "d1513ff350",
-   "steps": ",,,1,2,3,"
+   "hash": "d2308e8637",
+   "steps": ",,,1,2,3,4,"
   },
   "aesthetics": {
    "src": "audio/en-aesthetics-d06fb0a67c.mp3",
@@ -417,23 +493,23 @@ window.NARRATION = {
    "steps": ",,,,1,2"
   },
   "protocol": {
-   "src": "audio/en-protocol-5d8d34796d.mp3",
-   "seconds": 58.2,
+   "src": "audio/en-protocol-2ff5a3e1e2.mp3",
+   "seconds": 62.3,
    "cues": [
     [
      1,
-     15.3
+     19.3
     ],
     [
      2,
-     28.5
+     32.6
     ],
     [
      3,
-     38.3
+     41.3
     ]
    ],
-   "hash": "5d8d34796d",
+   "hash": "2ff5a3e1e2",
    "steps": ",,1,2,3,"
   },
   "difference": {
@@ -462,7 +538,7 @@ window.NARRATION = {
     ],
     [
      2,
-     14.5
+     14.4
     ],
     [
      3,
@@ -514,7 +590,7 @@ window.NARRATION = {
     ],
     [
      3,
-     20.6
+     20.7
     ]
    ],
    "hash": "6e384dcc65",
@@ -526,6 +602,74 @@ window.NARRATION = {
    "cues": [],
    "hash": "b3fa655d7d",
    "steps": ",,,,"
+  },
+  "shift": {
+   "src": "audio/en-shift-ca733597c8.mp3",
+   "seconds": 33.9,
+   "cues": [
+    [
+     1,
+     12.6
+    ],
+    [
+     2,
+     18.4
+    ]
+   ],
+   "hash": "ca733597c8",
+   "steps": ",1,2,"
+  },
+  "try": {
+   "src": "audio/en-try-d01edf062e.mp3",
+   "seconds": 17.4,
+   "cues": [
+    [
+     1,
+     7.6
+    ]
+   ],
+   "hash": "d01edf062e",
+   "steps": ",1,"
+  },
+  "webmcp": {
+   "src": "audio/en-webmcp-a808233776.mp3",
+   "seconds": 53.4,
+   "cues": [
+    [
+     1,
+     15.5
+    ],
+    [
+     2,
+     28.9
+    ]
+   ],
+   "hash": "a808233776",
+   "steps": ",,1,2,,"
+  },
+  "voice": {
+   "src": "audio/en-voice-b6974ae01a.mp3",
+   "seconds": 54.6,
+   "cues": [
+    [
+     1,
+     16.2
+    ],
+    [
+     2,
+     22.1
+    ],
+    [
+     3,
+     26.9
+    ],
+    [
+     4,
+     40.7
+    ]
+   ],
+   "hash": "b6974ae01a",
+   "steps": ",,1,2,3,,4"
   }
  }
 };

@@ -36,6 +36,11 @@ const SAY = {
     ["Personal Agent Protocol", "Pörsınıl Eycınt Protokol"],
     ["Poppy", "Popi"],
     ["MCP", "em si pi"],
+    ["WebMCP", "Web em si pi"],
+    ["AJet", "Ey Cet"],
+    ["ajet.com", "ey cet nokta kom"],
+    ["Chrome", "Krom"],
+    ["Adobe", "Adobi"],
     ["OpenAPI", "opın ey pi ay"],
     ["token", "tokın"],
     ["ChatGPT", "Çet ci pi ti"],
@@ -53,8 +58,12 @@ const SAY = {
     ["chatbot", "çetbot"],
     ["Chatbotla", "Çetbotla"],
     ["1.0", "bir nokta sıfır"],
+    ["2024", "iki bin yirmi dört"],
     ["2025", "iki bin yirmi beş"],
     ["2026", "iki bin yirmi altı"],
+    ["yüzde 539", "yüzde beş yüz otuz dokuz"],
+    ["14 araç", "on dört araç"],
+    ["38'e", "otuz sekize"],
     ["9 Ekim", "dokuz Ekim"],
     ["13 Ekim", "on üç Ekim"],
     ["13 Kasım", "on üç Kasım"],
@@ -66,6 +75,9 @@ const SAY = {
     ["OpenAPI", "Open A P I"],
     ["OAuth", "oh-auth"], // two syllables, as its makers say it
     ["MCP", "M C P"],
+    ["WebMCP", "Web M C P"],
+    ["AJet", "A-Jet"],
+    ["ajet.com", "A-Jet dot com"],
     ["1.0", "one point oh"],
   ],
 };
@@ -111,52 +123,98 @@ function silences(file) {
 }
 
 // When does each step-revealing paragraph start? Every sentence ends in a pause, but the voice also pauses
-// at commas, so there are more pauses than sentence ends. The sentence ends are the pauses that make each
-// sentence last as long as its share of the text says: one pass over (sentence, pause) pairs finds them.
-// The cue is the end of the pause before the paragraph, so the step lands as its first sentence begins.
-function cuesFor(file, parts, paras, seconds) {
+// at commas and quotes, so there are more pauses than sentence ends. Each sentence is expected to begin at
+// its share of the text; one pass over (sentence, pause) pairs picks, in order, the pauses closest to those
+// moments. The cue is the end of the pause before the paragraph, so the step lands as its first sentence begins.
+function cuesByPauses(file, parts, paras, seconds) {
   const sentences = parts.flatMap((part, i) => part.split(/(?<=[.?!])\s+/).map((t, k) => ({ chars: t.length, para: i, first: k === 0 })));
+  const all = sentences.reduce((t, x) => t + x.chars, 0);
+  let before = 0;
+  for (const x of sentences) { x.expected = (before / all) * seconds; before += x.chars; }
   const gaps = silences(file).filter(([s, e]) => s > 0.2 && e < seconds - 0.2);
   const n = sentences.length;
-  const starts = new Array(n).fill(0); // when each sentence begins
-  if (gaps.length >= n - 1) {
-    const speech = seconds - gaps.reduce((t, [s, e]) => t + (e - s), 0);
-    const per = speech / sentences.reduce((t, x) => t + x.chars, 0);
-    // points[j]: a place a sentence may begin: the start of the audio, then the end of each pause
-    const begin = [0, ...gaps.map((g) => g[1])];
-    const end = [...gaps.map((g) => g[0]), seconds]; // end[j]: where speech stops before pause j (or the audio's end)
+  const starts = sentences.map((x) => x.expected); // fallback: each sentence's share of the text
+  if (gaps.length >= n - 1 && n > 1) {
+    const begin = gaps.map((g) => g[1]); // a sentence after the first begins where a pause ends
     const INF = 1e18;
-    // cost[i][j]: best cost with sentence i starting at begin[j]
+    // cost[i][j]: best total error with sentence i (1-based among the later ones) beginning at begin[j]
     const cost = Array.from({ length: n }, () => new Array(begin.length).fill(INF));
     const from = Array.from({ length: n }, () => new Array(begin.length).fill(-1));
-    cost[0][0] = 0;
-    for (let i = 1; i < n; i++) {
-      for (let j = i; j < begin.length; j++) {
-        for (let k = i - 1; k < j; k++) {
-          if (cost[i - 1][k] === INF) continue;
-          const c = cost[i - 1][k] + (end[j - 1] - begin[k] - sentences[i - 1].chars * per) ** 2;
-          if (c < cost[i][j]) { cost[i][j] = c; from[i][j] = k; }
-        }
+    for (let j = 0; j < begin.length; j++) cost[1][j] = (begin[j] - sentences[1].expected) ** 2;
+    for (let i = 2; i < n; i++) {
+      let best = INF, bestK = -1; // running minimum over k < j
+      for (let j = i - 1; j < begin.length; j++) {
+        if (j - 1 >= 0 && cost[i - 1][j - 1] < best) { best = cost[i - 1][j - 1]; bestK = j - 1; }
+        if (best === INF) continue;
+        cost[i][j] = best + (begin[j] - sentences[i].expected) ** 2;
+        from[i][j] = bestK;
       }
     }
-    // the last sentence runs to the end of the audio
-    let best = -1, bestCost = INF;
-    for (let j = n - 1; j < begin.length; j++) {
-      const c = cost[n - 1][j] + (seconds - begin[j] - sentences[n - 1].chars * per) ** 2;
-      if (c < bestCost) { bestCost = c; best = j; }
-    }
-    for (let i = n - 1, j = best; i >= 0 && j >= 0; j = from[i][j], i--) starts[i] = begin[j];
-  } else {
-    // fewer pauses than sentences: fall back to each sentence's share of the text
-    let offset = 0;
-    const all = sentences.reduce((t, x) => t + x.chars, 0);
-    sentences.forEach((x, i) => { starts[i] = (offset / all) * seconds; offset += x.chars; });
+    let end = -1, endCost = INF;
+    for (let j = 0; j < begin.length; j++) if (cost[n - 1][j] < endCost) { endCost = cost[n - 1][j]; end = j; }
+    for (let i = n - 1, j = end; i >= 1 && j >= 0; j = from[i][j], i--) starts[i] = begin[j];
+    starts[0] = 0;
   }
   const cues = [];
   sentences.forEach((x, i) => {
     const step = paras[x.para].step;
     if (x.first && step !== undefined) cues.push([+step, Math.round(Math.max(0, starts[i] - 0.1) * 10) / 10]);
   });
+  return cues;
+}
+
+// Word timings of a recording, from ElevenLabs speech-to-text (cached next to the raw audio, so a file is
+// transcribed once). Used to put each cue exactly where its paragraph begins. Not used for --local voices.
+async function wordsOf(file, lang) {
+  const cache = join(CACHE_DIR, `${file.split("/").at(-1)}.words.json`);
+  if (existsSync(cache)) return JSON.parse(readFileSync(cache, "utf8"));
+  const key = process.env.ELEVENLABS_API_KEY;
+  if (!key || local) return null;
+  const form = new FormData();
+  form.append("file", new Blob([readFileSync(file)], { type: "audio/mpeg" }), "clip.mp3");
+  form.append("model_id", "scribe_v1");
+  form.append("language_code", lang);
+  const res = await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": key }, body: form });
+  if (!res.ok) { console.log(`  (speech-to-text ${res.status}; cues fall back to pauses)`); return null; }
+  const words = (await res.json()).words.filter((w) => w.type === "word").map((w) => ({ text: w.text, start: w.start }));
+  mkdirSync(CACHE_DIR, { recursive: true });
+  writeFileSync(cache, JSON.stringify(words));
+  return words;
+}
+
+// Cues from the words actually heard: for each step-revealing paragraph, find where its first words are
+// spoken, in order, and cue just before. A paragraph that cannot be found keeps its pause-based cue.
+async function cuesFor(file, parts, paras, seconds, lang) {
+  const fallback = cuesByPauses(file, parts, paras, seconds);
+  const words = await wordsOf(file, lang);
+  if (!words) return fallback;
+  const norm = (t) => t.toLocaleLowerCase(lang).replace(/[^\p{L}\p{N}]+/gu, "");
+  const heard = words.map((w) => norm(w.text));
+  const cues = [];
+  let from = 0, n = 0;
+  for (const [i, para] of paras.entries()) {
+    if (para.step === undefined) continue;
+    const cue = fallback[n++];
+    if (i === 0) { cues.push([+para.step, 0]); continue; }
+    const want = para.text.split(/\s+/).map(norm).filter(Boolean).slice(0, 6);
+    let best = -1, bestScore = 0;
+    for (let j = from; j < heard.length; j++) {
+      // how many of the paragraph's first words are heard, in order, within the next few words
+      let score = 0, at = j, first = -1;
+      for (const [k, w] of want.entries()) {
+        const hit = heard.indexOf(w, at);
+        if (hit >= 0 && hit - at <= 2) { score++; if (first < 0) first = hit - k; at = hit + 1; }
+      }
+      if (first === j && score > bestScore) { best = j; bestScore = score; }
+    }
+    if (best >= 0 && bestScore >= Math.min(3, want.length)) {
+      cues.push([+para.step, Math.round(Math.max(0, words[best].start - 0.15) * 10) / 10]);
+      from = best + 1;
+    } else {
+      cues.push(cue);
+      console.log(`  (${lang} ${file.split("/").at(-1)}: step ${para.step} not found by its words; cue kept from pauses)`);
+    }
+  }
   return cues;
 }
 
@@ -176,7 +234,7 @@ for (const lang of langs) {
     const prev = list[lang][slide.id];
     if (!force && prev?.hash === hash && existsSync(join(AUDIO_DIR, file))) {
       if (!dry) {
-        prev.cues = cuesFor(join(AUDIO_DIR, file), parts, paras, prev.seconds);
+        prev.cues = await cuesFor(join(AUDIO_DIR, file), parts, paras, prev.seconds, lang);
         prev.steps = steps;
       }
       console.log(`${lang} ${slide.id}: unchanged${dry ? "" : `, cues ${JSON.stringify(prev.cues)}`}`);
@@ -219,7 +277,7 @@ for (const lang of langs) {
     ]);
     const seconds = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]).toString());
 
-    const cues = cuesFor(out, parts, paras, seconds);
+    const cues = await cuesFor(out, parts, paras, seconds, lang);
     list[lang][slide.id] = { src: `audio/${file}`, seconds: Math.round(seconds * 10) / 10, cues, hash, steps, ...(local && { test: true }) };
     console.log(`${lang} ${slide.id}: ${text.length} characters, ${seconds.toFixed(1)} s, cues ${JSON.stringify(cues)}${local ? " (test voice)" : ""}`);
   }

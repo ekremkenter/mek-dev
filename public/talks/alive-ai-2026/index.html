@@ -202,6 +202,11 @@ h3, .lead { text-wrap: balance; }
 .call__ic { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); }
 .call__ic svg { width: 17px; height: 17px; color: #fff; }
 .call__ic::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; background: conic-gradient(var(--purple) 0 68%, transparent 0); -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+.guess { align-self: flex-start; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 10px; border-radius: 999px; border: 1px dashed #cbbfd8; font: 600 21px/1.3 var(--f-t); color: var(--muted); }
+.guess i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #b7b2c2; font: 700 17px/1 var(--f-t); font-style: normal; color: #fff; }
+.tools { width: 100%; }
+.tools .leg { font-size: 24px; font-weight: 600; color: var(--text); }
+.tools .leg::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--pink); }
 .typing { align-self: flex-start; display: flex; gap: 9px; padding: 20px 24px; border-radius: 20px; border-bottom-left-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
 .typing i { width: 12px; height: 12px; border-radius: 50%; background: #a9a3b8; }
 .ask { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 18px; border: 2px solid var(--purple); border-radius: 16px; background: #fbf7fc; font-size: 25px; line-height: 1.32; color: var(--text); }
@@ -274,6 +279,15 @@ h3, .lead { text-wrap: balance; }
 .points { display: flex; flex-direction: column; gap: 30px; }
 .points li { display: grid; grid-template-columns: 66px 1fr; gap: 22px; align-items: center; font-size: 34px; line-height: 1.3; }
 .points .num { font-size: 64px; }
+/* Kısa adım listesi (açılış slaydı) ve denenebilir bağlantı kartları (QR kodlu). */
+.points.tight { gap: 14px; }
+.points.tight li { grid-template-columns: 52px 1fr; gap: 16px; font-size: 30px; }
+.points.tight .num { font-size: 46px; }
+.try { flex-direction: row; align-items: center; gap: 34px; }
+.try img { flex: none; width: 230px; height: 230px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.try > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.try .label { display: flex; align-items: center; gap: 12px; color: #12804a; }
+.try .card__url { font: 500 21px/1.35 var(--f-m); color: var(--purple); overflow-wrap: anywhere; }
 /* Açıklamalı konuşma: solda mesaj, sağda o satırın anlattığı kural. */
 .talk { display: flex; flex-direction: column; gap: 28px; }
 .turn { display: grid; grid-template-columns: 1fr 540px; gap: 56px; align-items: center; }
@@ -317,6 +331,13 @@ h3, .lead { text-wrap: balance; }
 .stop.is-now .stop__mark::before { background: var(--purple); box-shadow: 0 0 0 8px rgba(95, 33, 103, 0.16); }
 .stop.is-now h3, .stop.is-now .label { color: var(--purple); }
 .stop p { font-size: 27px; line-height: 1.4; color: var(--muted); }
+/* Beş duraklı yol: sütunlar daralınca yazılar bir kademe küçülür. */
+.path.five { grid-template-columns: repeat(5, 1fr); }
+.path.five .stop { padding-right: 30px; gap: 16px; }
+.path.five .stop__mark::after { margin-right: -30px; }
+.path.five h3 { font-size: 33px; }
+.path.five .stop p { font-size: 24px; }
+.path.five .owner { font-size: 21px; }
 .owner { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px; font: 600 24px/1.3 var(--f-t); color: var(--muted); }
 .owner::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #b7b2c2; }
 .owner.o2::before { background: var(--royal); } .owner.o2 { color: var(--royal); }
@@ -545,6 +566,51 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 </section>
 
 <!-- 02 -->
+<section class="slide surface" id="shift" data-title="What changed">
+  <div class="head">
+    <p class="eyebrow">WHAT CHANGED</p>
+    <h2 class="h2"><span>The traveler used to do the work.</span><span class="hl">Now she just asks.</span></h2>
+  </div>
+  <div class="split" style="--w:760px">
+    <div style="display:flex;flex-direction:column;gap:26px">
+      <span class="label">UNTIL NOW</span>
+      <ol class="points tight">
+        <li><span class="num">1</span><p>Open the website.</p></li>
+        <li><span class="num">2</span><p>Choose where from and where to.</p></li>
+        <li><span class="num">3</span><p>Pick the dates.</p></li>
+        <li><span class="num">4</span><p>Filter dozens of options.</p></li>
+        <li><span class="num">5</span><p>Compare, decide, book.</p></li>
+      </ol>
+      <p class="rule" data-step="2">Traffic from AI assistants to travel sites rose 539% in a year.<br><b>The customer is changing.</b></p>
+    </div>
+    <figure class="shot" role="img" aria-label="Illustration: a traveler tells an AI assistant, in one sentence, that she needs a flight to Konya on Saturday after nine for her mother-in-law. The assistant finds a direct flight and offers to book it.">
+      <div class="shot__bar">NOW · AN AI ASSISTANT<em>ILLUSTRATION</em></div>
+      <div class="chat" style="--h:250px">
+        <div class="chat__body">
+          <p class="msg me" data-step="1" style="--d:1.1s">Konya on Saturday after nine, for my mother-in-law.</p>
+          <p class="typing" data-step="1" data-until="2" style="--d:1.8s"><i></i><i></i><i></i></p>
+          <p class="msg ai stream" data-step="2" style="max-width:none">I found a direct flight that fits. Shall I book it?</p>
+        </div>
+      </div>
+      <div class="composer"><div class="composer__box"><span class="composer__ph">Message</span><span class="composer__t" data-step="1">Konya on Saturday after nine, for my mother-in-law.</span></div><i class="composer__send"><svg><use href="#i-up"/></svg></i></div>
+    </figure>
+  </div>
+  <p class="src">Source: Adobe Digital Insights, 2025 holiday season, year over year.</p>
+  <aside class="notes" lang="tr">
+    <p>Önce neyin değiştiğine bakalım. Bilet almak bugüne kadar yolcunun işiydi. Siteyi açarsınız, nereden nereye gideceğinizi seçersiniz, tarihi seçersiniz, onlarca seçeneği filtreler, karşılaştırır, karar verirsiniz.</p>
+    <p data-s="1">Şimdi sağa bakın. Tek cümle: "Kayınvalidem için cumartesi dokuzdan sonra Konya'ya bir uçuş."</p>
+    <p data-s="2">Gerisini asistan yapıyor. Üstelik bu çoktan başladı: Adobe'nin verisine göre geçen yılın son iki ayında yapay zeka asistanlarından seyahat sitelerine gelen trafik, bir önceki yıla göre yüzde 539 arttı.</p>
+    <p>Müşteri değişiyor. Peki biz ne yaptık?</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>First, what changed. Until now, buying a ticket was the traveler's work. You open the website, choose where from and where to, pick the dates, filter dozens of options, compare, and decide.</p>
+    <p data-s="1">Now look at the right. One sentence: "Konya on Saturday after nine, for my mother-in-law."</p>
+    <p data-s="2">The assistant does the rest. And this is already happening: according to Adobe, in last year's holiday season traffic from AI assistants to travel sites rose 539 percent in a year.</p>
+    <p>The customer is changing. So what did we do?</p>
+  </aside>
+</section>
+
+<!-- 03 -->
 <section class="slide" id="three-weeks" data-title="Three weeks">
   <div class="head">
     <p class="eyebrow">MAY 2025 · MODEL CONTEXT PROTOCOL (MCP)</p>
@@ -553,6 +619,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <div class="split" style="--w:760px">
     <div style="display:flex;flex-direction:column;gap:44px">
       <p class="lead">It let any AI assistant search our flights, check a booking, look up the baggage allowance.</p>
+      <p class="lead mut" style="font-size:30px">The protocol itself was six months old.</p>
       <p class="rule" data-step="1">We had no idea how it would be used.<br><b>We built it anyway.</b></p>
     </div>
     <!-- Çizim. Uçuş numaraları ve saatler 4 Aralık 2026 Cuma tarifesinden; slayt Mayıs 2025'i anlattığı için tarih ekranda yazmaz. -->
@@ -576,19 +643,19 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <p class="src">Turkish Airlines was one of the first airlines with an MCP server.</p>
   <aside class="notes" lang="tr">
     <p>Mayıs 2025. İlk MCP sunucumuzu yaptık. Üç hafta kadar sürdü.</p>
-    <p>MCP, bir şirketin sistemlerini yapay zeka asistanlarına araç olarak sunmasının standart yolu.</p>
+    <p>MCP, bir şirketin sistemlerini yapay zeka asistanlarına araç olarak sunmasının standart yolu. O gün daha altı aylıktı: Kasım 2024'te yayımlanmıştı.</p>
     <p>Bu sunucu sayesinde bir yapay zeka asistanı uçuş arayabiliyor, rezervasyona bakabiliyor, bagaj hakkını öğrenebiliyordu.</p>
-    <p data-s="1">Kimin için yaptığımız belliydi: sorusunu kendi asistanına soran yolcu için. Ama açık söyleyeyim, nasıl kullanılacağını bilmiyorduk. O gün kimse bizden böyle bir şey istememişti. Yine de yaptık.</p>
+    <p data-s="1">Kimin için yaptığımız belliydi: aklına geleni kendi asistanına soran yolcu için. Ama açık söyleyeyim, nasıl kullanılacağını bilmiyorduk. O gün kimse bizden böyle bir şey istememişti. Yine de yaptık.</p>
   </aside>
   <aside class="notes" lang="en">
     <p>May 2025. We built our first MCP server. It took about three weeks.</p>
-    <p>MCP is a standard way for a company to offer its systems to AI assistants as tools.</p>
+    <p>MCP is a standard way for a company to offer its systems to AI assistants as tools. It was only six months old then: it had been published in November 2024.</p>
     <p>With that server, an AI assistant could search our flights, check a booking, and look up the baggage allowance.</p>
     <p data-s="1">We knew who it was for: the traveler who asks their own assistant. But let me be frank, we had no idea how it would be used. Nobody had asked us for it. We built it anyway.</p>
   </aside>
 </section>
 
-<!-- 03 -->
+<!-- 04 -->
 <section class="slide surface" id="waiting" data-title="Three rejections">
   <div class="head">
     <p class="eyebrow">2025 TO 2026</p>
@@ -618,7 +685,141 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 04 -->
+<!-- 05 -->
+<section class="slide" id="try" data-title="Live today">
+  <div class="head">
+    <p class="eyebrow">TODAY</p>
+    <h2 class="h2"><span>Today it is live in both.</span><span class="hl">Try it from your seat.</span></h2>
+  </div>
+  <div class="cols c2">
+    <div class="card try">
+      <img src="img/qr-claude.svg" alt="QR code for claude.com/connectors/turkish-airlines" width="230" height="230">
+      <div><span class="label"><i class="dot"></i>LIVE</span><h3>Claude connector</h3><p class="card__url">claude.com/connectors/turkish-airlines</p></div>
+    </div>
+    <div class="card try">
+      <img src="img/qr-chatgpt.svg" alt="QR code for air.tk/chatgptapp" width="230" height="230">
+      <div><span class="label"><i class="dot"></i>LIVE</span><h3>ChatGPT app</h3><p class="card__url">air.tk/chatgptapp</p></div>
+    </div>
+  </div>
+  <p class="rule" data-step="1">One server, more than twenty tools, two assistants.<br><b>Ask it for a flight.</b></p>
+  <aside class="notes" lang="tr">
+    <p>Bugün ikisinde de yayındayız. Tek sunucu, yirmiden fazla araç; ChatGPT'de de Claude'da da aynısı çalışıyor.</p>
+    <p data-s="1">Telefonunuzu çıkarın, karekodu okutun, oturduğunuz yerden deneyin. Bir uçuş sorun.</p>
+    <p>Müşterinin ajan olması artık bir tahmin değil. Bugün olan bir şey.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Today we are live in both. One server, more than twenty tools, and the same ones run in ChatGPT and in Claude.</p>
+    <p data-s="1">Take out your phone, scan a code, and try it from your seat. Ask it for a flight.</p>
+    <p>The customer becoming an agent is no longer a forecast. It is happening today.</p>
+  </aside>
+</section>
+
+<!-- 06 -->
+<section class="slide" id="webmcp" data-title="Tools, not pages">
+  <div class="head">
+    <p class="eyebrow">SEPTEMBER 2026 · WEBMCP</p>
+    <h2 class="h2"><span>On a website, an agent guesses.</span><span class="hl">On ours, the page hands it tools.</span></h2>
+  </div>
+  <div class="split" style="--w:760px">
+    <div style="display:flex;flex-direction:column;gap:36px">
+      <p class="lead">Without tools, an agent on a website works like a tourist with a phrasebook: it looks, guesses, types and hopes.</p>
+      <p class="lead mut" data-step="2" style="font-size:32px">Live on turkishairlines.com and ajet.com since September. Payment is not one of the tools.</p>
+    </div>
+    <!-- Çizim. Dört araç, ana sayfanın gerçekten sunduğu araçlar (kaynak: mek.dev/blog/tools-not-pages-webmcp). -->
+    <figure class="shot" role="img" aria-label="Illustration: first an agent guesses its way through a web page. Then the Turkish Airlines homepage tells it that it offers four tools, the agent calls the flight search, and the page runs the search and shows the results.">
+      <div class="shot__bar">TURKISHAIRLINES.COM<em>ILLUSTRATION</em></div>
+      <div class="chat" style="--h:441px">
+        <div class="chat__body">
+          <p class="guess" data-step="0" style="--d:0.5s"><i>?</i>Takes a screenshot</p>
+          <p class="guess" data-step="0" style="--d:1.3s"><i>?</i>Guesses which box is the departure city</p>
+          <p class="guess" data-step="0" style="--d:2.1s"><i>?</i>Types, waits, looks again</p>
+          <div class="offer tools" data-step="1">
+            <span class="by">THIS PAGE OFFERS FOUR TOOLS</span>
+            <div class="leg">Search flights</div>
+            <div class="leg">Flight and hotel packages</div>
+            <div class="leg">Multi-city, two to six legs</div>
+            <div class="leg">Stopover in Istanbul</div>
+          </div>
+          <p class="call" data-step="2"><i class="call__ic"><svg><use href="#i-check"/></svg></i>Agent calls: Search flights · IST → LHR</p>
+          <p class="msg ai stream" data-step="2" style="--d:1.15s;max-width:none">The page runs the search and shows the results.</p>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <p class="src">Built by Turkish Technology's Digital Channels team. WebMCP is in a Chrome origin trial.</p>
+  <aside class="notes" lang="tr">
+    <p>Eylül 2026. Bu kez konu kendi web sitemiz.</p>
+    <p>Bir ajanın bir web sitesini kullanışını hiç izlediniz mi? Elinde konuşma kılavuzu olan bir turist gibi. Ekran görüntüsü alıyor, hangi kutunun kalkış şehri olduğunu tahmin ediyor, yazıyor, bekliyor, bir daha bakıyor.</p>
+    <p data-s="1">WebMCP bunu tersine çeviriyor: sayfa, ajana orada neler yapabileceğini kendisi söylüyor ve bunları araç olarak sunuyor. Ana sayfamızda dört araç var: uçuş arama, uçuş ve otel paketi, çok şehirli arama ve İstanbul'da stopover.</p>
+    <p data-s="2">Ajan aracı çağırıyor, sayfa aramayı kendisi yapıp sonucu gösteriyor. Eylül'den beri turkishairlines.com ve ajet.com'da yayında. Ödeme, araçların arasında yok; ödemeyi yine yolcu kendisi yapıyor.</p>
+    <p>Bunu Turkish Technology'de Dijital Kanallar ekibimiz yaptı. Yayına alan ilk havayolu sitelerinden biriyiz.</p>
+    <p>WebMCP, Chrome'da hala deneme aşamasında. Hangi ajanların geleceğini kimse bilmiyordu.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>September 2026. This time it is about our own website.</p>
+    <p>Have you watched an agent use a website? It looks like a tourist with a phrasebook. It takes a screenshot, guesses which box is the departure city, types, waits, and looks again.</p>
+    <p data-s="1">WebMCP turns that around: the page tells the agent what it can do there, as tools. Our homepage offers four: flight search, flight and hotel packages, multi-city search, and a stopover in Istanbul.</p>
+    <p data-s="2">The agent calls a tool, and the page runs the search itself and shows the result. It has been live on turkishairlines.com and ajet.com since September. Payment is not among the tools; the traveler still pays on the site.</p>
+    <p>Our Digital Channels team at Turkish Technology built this. We are one of the first airline websites to run it in production.</p>
+    <p>WebMCP is still a trial in Chrome. Nobody knew which agents would come.</p>
+  </aside>
+</section>
+
+<!-- 07 -->
+<section class="slide surface" id="voice" data-title="The page moves">
+  <div class="head">
+    <p class="eyebrow">WEBMCP · OUR OWN ASSISTANT ON THE PAGE</p>
+    <h2 class="h2"><span>Then we sent in our own assistant.</span><span class="hl">The traveler talks. The page moves.</span></h2>
+  </div>
+  <div class="split" style="--w:760px">
+    <div style="display:flex;flex-direction:column;gap:36px">
+      <p class="lead">A voice assistant that uses the page's own tools, on the traveler's screen, while she watches.</p>
+      <div class="kpi" data-step="3"><strong>14 → 38</strong><span>tools on the AJet booking site, built with the AJet web team. The whole booking flow, up to payment.</span></div>
+      <p class="rule" data-step="4">Again, we started without knowing how.<br><b>We built it anyway.</b></p>
+    </div>
+    <!-- Çizim. Akış, Digital Lab'in WebMCP sesli asistan çalışmasındaki adımlar: arama, paket, yolcu, koltuk, ödemede durma. -->
+    <figure class="shot" role="img" aria-label="Illustration: a traveler asks by voice for a flight to Antalya. The assistant uses the booking page's own tools to search, choose the fare, fill in the passenger form and pick a window seat, then stops at the payment page.">
+      <div class="shot__bar">AJET.COM · BOOKING BY VOICE<em>ILLUSTRATION</em></div>
+      <div class="chat" style="--h:441px">
+        <div class="chat__body">
+          <p class="msg me" data-step="0" style="--d:0.4s"><span class="by">TRAVELER · VOICE</span>A flight to Antalya tomorrow, one adult.</p>
+          <p class="call" data-step="0" style="--d:1.1s"><i class="call__ic"><svg><use href="#i-check"/></svg></i>Page tool: search flights</p>
+          <p class="msg ai stream" data-step="0" style="--d:2.3s;max-width:none"><span class="by">TK ASSISTANT · VOICE</span>I found the flights. They are on your screen.</p>
+          <p class="call" data-step="1"><i class="call__ic"><svg><use href="#i-check"/></svg></i>Page tool: choose the fare</p>
+          <p class="call" data-step="1" style="--d:1.2s"><i class="call__ic"><svg><use href="#i-check"/></svg></i>Page tool: fill in the passenger form</p>
+          <p class="msg me" data-step="2" style="--d:0.2s"><span class="by">TRAVELER · VOICE</span>Premium, by the window.</p>
+          <p class="call" data-step="2" style="--d:0.9s"><i class="call__ic"><svg><use href="#i-check"/></svg></i>Page tool: pick a free window seat</p>
+          <div class="ask" data-step="3">
+            <span class="by">PAYMENT PAGE</span>
+            <p>The assistant stops here.</p>
+            <small>It never enters card details. The traveler pays herself.</small>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+  <p class="src">Built by Digital Lab with the AJet web team.</p>
+  <aside class="notes" lang="tr">
+    <p>Sonra o sayfaya kendi asistanımızı da getirdik. TK Asistan'ın sesli hali: yolcu konuşuyor, sayfa ilerliyor.</p>
+    <p>Yolcu "yarın Antalya'ya bir uçuş" diyor. Asistan aramayı sayfanın kendi aracıyla yapıyor, uçuşlar yolcunun ekranında listeleniyor.</p>
+    <p data-s="1">Paketi seçiyor, yolcu bilgilerini sesle sorup forma kendisi yazıyor.</p>
+    <p data-s="2">Yolcu "premium, cam kenarı" deyince o bölümden boş bir koltuk seçiyor.</p>
+    <p data-s="3">Ödeme sayfasında duruyor. Kart bilgisini asistan girmiyor; ödemeyi yolcu yapıyor.</p>
+    <p>Bunu AJet'in web ekibiyle birlikte yaptık. Sayfadaki 14 araç 38'e çıktı; ödemeye kadar bütün rezervasyon akışını kapsıyor.</p>
+    <p data-s="4">Başlarken bunu nasıl yapacağımızı bilmiyorduk. İlk denemelerde asistan, ekranda hiçbir şey açılmamışken yolcuya "paketleri açtım" diyordu. Sayfa yenilenince de görüşme kopuyordu. Yine de yaptık, gerisini yaparken öğrendik.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Then we sent our own assistant onto the same page. TK Assistant, by voice: the traveler talks, and the page moves.</p>
+    <p>The traveler says "a flight to Antalya tomorrow". The assistant runs the search with the page's own tool, and the flights appear on her screen.</p>
+    <p data-s="1">It chooses the fare, asks for the passenger details by voice, and types them into the form itself.</p>
+    <p data-s="2">When she says "premium, by the window", it picks a free seat in those rows.</p>
+    <p data-s="3">At the payment page it stops. The assistant never enters card details; the traveler pays herself.</p>
+    <p>We built this together with the AJet web team. The 14 tools on the page became 38, and they cover the whole booking flow.</p>
+    <p data-s="4">When we started, we did not know how to do this. In the first tests the assistant told the traveler "I have opened the fare options" when nothing had opened on the screen. And a page reload ended the call. We built it anyway, and learned the rest on the way.</p>
+  </aside>
+</section>
+
+<!-- 08 -->
 <section class="slide dark" id="one-day" data-aurora="2" data-title="One day">
   <div class="head">
     <p class="eyebrow">OCTOBER 2026</p>
@@ -651,7 +852,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 05 -->
+<!-- 09 -->
 <section class="slide" id="recording" data-title="The approval moment">
   <div class="head">
     <p class="eyebrow">WHAT IT LOOKS LIKE</p>
@@ -713,7 +914,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 06 -->
+<!-- 10 -->
 <section class="slide dark" id="launch" data-aurora="3" data-title="1.0">
   <div class="head">
     <p class="eyebrow">13 NOVEMBER 2026</p>
@@ -742,7 +943,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 
 <!-- ============ PART 2 · WHAT IS HARD ============ -->
 
-<!-- 07 -->
+<!-- 11 -->
 <section class="slide accent statement" id="hard" data-title="What was hard">
   <p class="eyebrow">WHAT WE LEARNED</p>
   <h2 class="h2">Building is easy now.<br>Knowing what to build is not.</h2>
@@ -770,26 +971,28 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 08 -->
+<!-- 12 -->
 <section class="slide" id="benefit" data-title="Benefit">
   <div class="head">
     <p class="eyebrow">BENEFIT</p>
     <h2 class="h2"><span>The foam is carried away.</span><span class="hl">What benefits people stays.</span></h2>
   </div>
-  <div class="path">
+  <div class="path five">
     <div class="stop"><div class="stop__mark"></div><span class="label">CHATBOT</span><h3>Scripted answers</h3><p>Answered questions, then sent you to the website.</p><span class="owner">Our assistant</span></div>
     <div class="stop" data-step="1"><div class="stop__mark"></div><span class="label">COMPANY ASSISTANT</span><h3>TK Assistant</h3><p>Does the job itself: rebooking, refunds.</p><span class="owner">Our assistant</span></div>
     <div class="stop" data-step="2"><div class="stop__mark"></div><span class="label">MAY 2025</span><h3>MCP server</h3><p>ChatGPT and Claude start using our services.</p><span class="owner o2">Someone else's assistant</span></div>
-    <div class="stop is-now" data-step="3"><div class="stop__mark"></div><span class="label">NOVEMBER 2026</span><h3>Personal Agent Protocol</h3><p style="color:var(--text)">The traveler's own agent, with their permission.</p><span class="owner o3">The traveler's agent</span></div>
+    <div class="stop" data-step="3"><div class="stop__mark"></div><span class="label">SEPTEMBER 2026</span><h3>WebMCP</h3><p>Our website hands its tools to an agent on the page.</p><span class="owner o2">An agent in the browser</span></div>
+    <div class="stop is-now" data-step="4"><div class="stop__mark"></div><span class="label">NOVEMBER 2026</span><h3>Personal Agent Protocol</h3><p style="color:var(--text)">The traveler's own agent, with their permission.</p><span class="owner o3">The traveler's agent</span></div>
   </div>
-  <p class="rule" data-step="3">One question at every step:<br><b>can a traveler now do something they could not do before?</b></p>
+  <p class="rule" data-step="4">One question at every step:<br><b>can a traveler now do something they could not do before?</b></p>
   <aside class="notes" lang="tr">
     <p>Önce fayda. Her işin merkezinde fayda olmalı.</p>
     <p>Bu yıl yapay zekada çok köpük gördük. Köpük gider. İnsanlara faydalı olan kalır.</p>
     <p>Bizim geçtiğimiz yola bakın. Önce chatbot vardı: soruları yanıtlar, işlem için siteye yönlendirirdi.</p>
     <p data-s="1">Sonra TK Asistan geldi: işlemi kendisi yapıyor.</p>
     <p data-s="2">Mayıs 2025'te MCP sunucusuyla ChatGPT ve Claude gibi asistanlar bizim servislerimizi kullanmaya başladı.</p>
-    <p data-s="3">Bugün ise yolcunun kendi ajanı, onun izniyle geliyor.</p>
+    <p data-s="3">Eylül 2026'da WebMCP ile web sitemiz, sayfadaki ajana araçlarını kendisi sunmaya başladı.</p>
+    <p data-s="4">Bugün ise yolcunun kendi ajanı, onun izniyle geliyor.</p>
     <p>Her adımda kendimize aynı soruyu sorduk: yolcu, dün yapamadığı bir şeyi bugün yapabiliyor mu? Cevap evetse o iş kalıyor.</p>
   </aside>
   <aside class="notes" lang="en">
@@ -798,12 +1001,13 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <p>Look at the road we took. First there was a chatbot: it answered questions, then sent you to the website.</p>
     <p data-s="1">Then came TK Assistant: it does the job itself.</p>
     <p data-s="2">In May 2025, with the MCP server, assistants like ChatGPT and Claude started using our services.</p>
-    <p data-s="3">And today the traveler's own agent comes to us, with their permission.</p>
+    <p data-s="3">In September 2026, with WebMCP, our website began handing its tools to an agent on the page.</p>
+    <p data-s="4">And today the traveler's own agent comes to us, with their permission.</p>
     <p>At every step we asked ourselves the same question: can a traveler now do something they could not do before? If the answer is yes, that work stays.</p>
   </aside>
 </section>
 
-<!-- 09 -->
+<!-- 13 -->
 <section class="slide" id="aesthetics" data-title="Aesthetics">
   <div class="head">
     <p class="eyebrow">AESTHETICS</p>
@@ -833,14 +1037,14 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 10 -->
+<!-- 14 -->
 <section class="slide" id="protocol" data-title="Under the hood">
   <div class="head">
     <p class="eyebrow">UNDER THE HOOD</p>
     <h2 class="h2"><span>The same manners,</span><span class="hl">written as a protocol.</span></h2>
   </div>
   <div class="cols c2" style="gap:44px 72px">
-    <div class="q"><span class="num">1</span><span class="label">DISCOVERY</span><h3>What do you offer agents?</h3><p>The company publishes one file. It lists its APIs and the permissions an agent may ask for.<br><span class="mono">/.well-known/poppy.json</span></p></div>
+    <div class="q"><span class="num">1</span><span class="label">DISCOVERY</span><h3>What do you offer agents?</h3><p>Agents know our website, not our server. One file there lists the APIs and the permissions an agent may ask for.<br><span class="mono">/.well-known/poppy.json</span></p></div>
     <div class="q" data-step="1"><span class="num">2</span><span class="label">IDENTITY</span><h3>Who is asking?</h3><p>The agent's identity is a URL to its own metadata and public keys. Every request carries a <span class="mono">Poppy-Session</span> header that it signs.</p></div>
     <div class="q" data-step="2"><span class="num">3</span><span class="label">SIGN-IN</span><h3>On whose behalf?</h3><p>The member signs in on the company's own page with OAuth. The agent receives a token, never the password.</p></div>
     <div class="q" data-step="3"><span class="num">4</span><span class="label">APPROVAL</span><h3>May it do this?</h3><p>The company answers with the terms. The user approves. The agent repeats the request, carrying that approval.</p></div>
@@ -848,7 +1052,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <p class="src">Built on MCP, OpenAPI and OAuth · personalagentprotocol.org · Ours is live at www.turkishairlines.com/.well-known/poppy.json</p>
   <aside class="notes" lang="tr">
     <p>Aynı adabın protokoldeki karşılığı dört adım.</p>
-    <p>Keşif: şirket tek bir dosya yayımlıyor. Hangi servisleri sunduğunu ve ajanın hangi izinleri isteyebileceğini orada söylüyor. Bizimki yayında, adresi slaytın altında.</p>
+    <p>Keşif: ajanlar sunucumuzu değil, web sitemizi bilir. O yüzden şirket, sitesinde tek bir dosya yayımlıyor. Hangi servisleri sunduğunu ve ajanın hangi izinleri isteyebileceğini orada söylüyor. Bizimki yayında, adresi slaytın altında.</p>
     <p data-s="1">Kimlik: ajanın kimliği, kendi bilgilerinin ve açık anahtarlarının durduğu bir adres. Ajan isteklerini imzalıyor ve her isteğe bir oturum başlığı ekliyor. Böylece karşımızdakinin kim olduğunu doğrulayabiliyoruz.</p>
     <p data-s="2">Giriş: üye, şirketin kendi sayfasında OAuth ile giriş yapıyor. Ajan bir token alıyor, şifreyi hiç görmüyor.</p>
     <p data-s="3">Onay: ajan ücretli bir işlem istediğinde şirket önce koşulları bildiriyor. Kullanıcı onaylıyor. Ajan aynı isteği bu onayla tekrarlıyor.</p>
@@ -856,7 +1060,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
   <aside class="notes" lang="en">
     <p>The same manners, written as a protocol, come down to four steps.</p>
-    <p>Discovery: the company publishes one file. It lists the services it offers and the permissions an agent may ask for. Ours is live; the address is at the bottom of the slide.</p>
+    <p>Discovery: agents know our website, not our server. So the company publishes one file on its site. It lists the services it offers and the permissions an agent may ask for. Ours is live; the address is at the bottom of the slide.</p>
     <p data-s="1">Identity: the agent's identity is an address that holds its own details and public keys. The agent signs its requests, and every request carries a session header. That is how we can verify who we are talking to.</p>
     <p data-s="2">Sign-in: the member signs in on the company's own page, with OAuth. The agent receives a token. It never sees the password.</p>
     <p data-s="3">Approval: when the agent asks for something paid, the company first answers with the terms. The user approves. Then the agent repeats the same request, carrying that approval.</p>
@@ -864,7 +1068,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 11 -->
+<!-- 15 -->
 <section class="slide dark" id="difference" data-aurora="4" data-title="Difference">
   <div class="head">
     <p class="eyebrow">DIFFERENCE</p>
@@ -901,7 +1105,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 12 -->
+<!-- 16 -->
 <section class="slide surface" id="how" data-title="How we did it" style="gap:44px">
   <div class="head">
     <p class="eyebrow">HOW A SMALL TEAM DID IT</p>
@@ -936,7 +1140,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 13 -->
+<!-- 17 -->
 <section class="slide" id="next" data-title="What comes next" style="gap:44px">
   <div class="head">
     <p class="eyebrow">WHAT COMES NEXT · ILLUSTRATION</p>
@@ -983,7 +1187,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 
 <!-- ============ PART 3 · YOU ============ -->
 
-<!-- 14 -->
+<!-- 18 -->
 <section class="slide surface" id="questions" data-title="Three questions">
   <div class="head">
     <p class="eyebrow">BEFORE YOU BUILD</p>
@@ -1013,7 +1217,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </aside>
 </section>
 
-<!-- 15 -->
+<!-- 19 -->
 <section class="slide dark cover" id="close" data-aurora="1" data-title="Close">
   <img class="logo" src="img/tt-logo-light.svg" alt="Turkish Technology" width="300" height="60">
   <h2 class="h2" style="font-size:84px;max-width:1560px"><span>With every hardship comes ease.</span><span class="hl-d">Start with what is easy.</span></h2>
