@@ -392,6 +392,33 @@ dialog.pick { width: min(640px, 94vw); }
 .pick button { min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; cursor: pointer; font: 600 17px/1.3 var(--f-t); text-align: left; }
 .pick button:hover { background: rgba(255, 255, 255, 0.1); }
 .pick__list button small { display: block; margin-top: 2px; font: 500 14px/1.3 var(--f-t); color: var(--on-dark-muted); }
+/* ---------- Sesli anlatım ----------
+   Kapaktaki iki düğme (İngilizce, Türkçe) ve ekranın sağ üstünde duran oynatıcı. Sahnede (tam ekran, ?sahne) görünmezler. */
+.listen { position: absolute; right: 128px; bottom: 112px; display: none; gap: 14px; }
+.has-narr .listen { display: flex; }
+.narr-on .listen { visibility: hidden; }
+:root:fullscreen .listen, .thumb .listen { display: none; }
+.listen button { display: inline-flex; align-items: center; gap: 12px; height: 62px; padding: 0 28px 0 22px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.4); background: rgba(20, 12, 33, 0.35); color: #fff; font: 600 19px/1 var(--f-w); letter-spacing: 0.14em; cursor: pointer; }
+.listen button:hover { border-color: #fff; }
+.listen button.is-main { border-color: transparent; background: linear-gradient(90deg, var(--hl-dark), #b9a6f2 55%, var(--sky)); color: var(--ink); }
+.listen svg { width: 22px; height: 22px; fill: currentColor; }
+.narr { position: fixed; top: 14px; right: 14px; z-index: 25; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 28px); padding: 8px 10px 8px 8px; border-radius: 999px; background: rgba(20, 12, 33, 0.92); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; view-transition-name: narr; }
+.narr[hidden] { display: none; }
+.narr__pp { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--hl-dark); color: var(--ink); cursor: pointer; }
+.narr__pp svg { width: 18px; height: 18px; fill: currentColor; }
+.narr__meta { display: flex; flex-direction: column; gap: 6px; width: 250px; min-width: 0; }
+.narr__t { font: 600 11px/1 var(--f-w); letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.88); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.narr__bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.narr__bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--hl-dark), var(--sky)); }
+.narr__d { font: 500 11px/1.2 var(--f-t); color: rgba(255, 255, 255, 0.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.narr__b { flex: none; min-width: 40px; height: 40px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25); background: none; color: #fff; font: 600 12px/1 var(--f-w); cursor: pointer; }
+.narr__b:hover { background: rgba(255, 255, 255, 0.12); }
+/* Anlatımın metni: sesi duyamayan ya da açamayan için, o slaytın notları. */
+.narr__txt { position: fixed; top: 72px; right: 14px; z-index: 25; width: min(440px, calc(100vw - 28px)); max-height: 46vh; overflow: auto; padding: 16px 18px; border-radius: 16px; background: rgba(20, 12, 33, 0.95); border: 1px solid rgba(255, 255, 255, 0.16); font: 500 15px/1.5 var(--f-t); color: rgba(255, 255, 255, 0.9); view-transition-name: narr-txt; }
+.narr__txt[hidden], .narr__txt [data-live] { display: none; }
+.narr__txt p + p { margin-top: 0.7em; }
+@media (max-width: 560px) { .narr__meta { width: 90px; } .narr__d { display: none; } }
+
 /* Sahne ekibi penceresi (?sahne): sunumun sahnede nasıl tam ekran açılacağını anlatır. */
 dialog.stg { width: min(780px, 94vw); }
 .stg h1 { margin-bottom: 18px; }
@@ -477,6 +504,10 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <p class="lead">What to build when building is easy.</p>
   </div>
   <div class="who"><strong>Ekrem Kenter</strong><span>Digital Lab Lead · Turkish Technology</span></div>
+  <div class="listen">
+    <button type="button" data-listen="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>LISTEN IN ENGLISH</button>
+    <button type="button" data-listen="tr" lang="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>TÜRKÇE DİNLE</button>
+  </div>
   <div class="pass" aria-hidden="true">
     <div class="pass__head"><span>BOARDING PASS</span><span>PERSONAL AGENT</span></div>
     <div class="pass__route"><span>IST</span><i><span class="route__p"><svg><use href="#i-plane"/></svg></span></i><span>LHR</span></div>
@@ -490,9 +521,15 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </div>
   <aside class="notes" lang="tr">
     <p>Merhaba, ben Ekrem Kenter. Turkish Technology'de Digital Lab ekibini yönetiyorum.</p>
-    <p>Konuşmanın adı "Müşteriniz artık bir ajan". Ajan dediğim şey, bir işi sizin adınıza baştan sona yürüten bir yazılım.</p>
-    <p>Ama asıl anlatmak istediğim şu soru: bir şeyi yapmak bu kadar kolaylaşmışken neyi yapacağımıza nasıl karar veriyoruz?</p>
+    <p>Konuşmanın adı "Müşteriniz artık bir ajan". Ajan dediğim, bir işi sizin adınıza baştan sona yürüten yazılım.</p>
+    <p>Ama asıl sormak istediğim şu: bir şeyi yapmak bu kadar kolaylaşmışken neyi yapacağımıza nasıl karar veriyoruz?</p>
     <p>Bunu üç kısa hikayeyle anlatacağım. Üçünde de erken davrandık. Üçünde de başlarken işin nereye varacağını bilmiyorduk.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Hello, I'm Ekrem Kenter. I lead the Digital Lab team at Turkish Technology.</p>
+    <p>This talk is called "Your customer is now an agent". By agent I mean software that carries out a task for you, from start to finish.</p>
+    <p>But the real question I want to ask is this: when building has become so easy, how do we decide what to build?</p>
+    <p>I will tell it through three short stories. In all three we moved early. And in all three, when we started, we did not know where it would lead.</p>
   </aside>
 </section>
 
@@ -507,7 +544,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
       <p class="lead">It let any AI assistant search our flights, check a booking, look up the baggage allowance.</p>
       <p class="rule" data-step="1">We had no idea how it would be used.<br><b>We built it anyway.</b></p>
     </div>
-    <!-- Çizim. Uçuş numaraları ve saatler 4 Aralık 2026 Cuma tarifesinden. -->
+    <!-- Çizim. Uçuş numaraları ve saatler 4 Aralık 2026 Cuma tarifesinden; slayt Mayıs 2025'i anlattığı için tarih ekranda yazmaz. -->
     <figure class="shot" role="img" aria-label="Illustration: a traveler asks an AI assistant for direct flights to London. The assistant asks Turkish Airlines and shows two flights, TK 1979 at 08:40 and TK 1985 at 13:55.">
       <div class="shot__bar">AN AI ASSISTANT<em>ILLUSTRATION</em></div>
       <div class="chat" style="--h:441px">
@@ -515,7 +552,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
           <p class="msg me" data-step="0" style="--d:1.1s">Direct flights to London this Friday?</p>
           <p class="call" data-step="0" style="--d:1.6s"><i class="call__ic"><svg><use href="#i-check"/></svg></i>Asking Turkish Airlines</p>
           <div class="offer" data-step="0" style="--d:2.7s">
-            <span class="by">FROM TURKISH AIRLINES · IST → LHR · FRI 4 DEC</span>
+            <span class="by">FROM TURKISH AIRLINES · IST → LHR</span>
             <div class="leg"><b>08:40</b><span class="route"><i class="route__p"><svg><use href="#i-plane"/></svg></i></span><b>09:45</b><span>TK 1979 · Direct</span></div>
             <div class="leg"><b>13:55</b><span class="route"><i class="route__p"><svg><use href="#i-plane"/></svg></i></span><b>14:55</b><span>TK 1985 · Direct</span></div>
           </div>
@@ -529,8 +566,14 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <aside class="notes" lang="tr">
     <p>Mayıs 2025. İlk MCP sunucumuzu yaptık. Üç hafta kadar sürdü.</p>
     <p>MCP, bir şirketin sistemlerini yapay zeka asistanlarına araç olarak sunmasının standart yolu.</p>
-    <p>Bu sunucu sayesinde bir yapay zeka asistanı uçuşlarımızı arayabiliyor, rezervasyona bakabiliyor, bagaj kurallarını sorabiliyordu.</p>
-    <p>Kimin için yaptığımız belliydi: sorusunu kendi asistanına soran yolcu için. Ama dürüst olayım, nasıl kullanılacağını bilmiyorduk. O gün kimse bizden böyle bir şey istememişti. Yine de yaptık.</p>
+    <p>Bu sunucu sayesinde bir yapay zeka asistanı uçuş arayabiliyor, rezervasyona bakabiliyor, bagaj hakkını öğrenebiliyordu.</p>
+    <p data-s="1">Kimin için yaptığımız belliydi: sorusunu kendi asistanına soran yolcu için. Ama açık söyleyeyim, nasıl kullanılacağını bilmiyorduk. O gün kimse bizden böyle bir şey istememişti. Yine de yaptık.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>May 2025. We built our first MCP server. It took about three weeks.</p>
+    <p>MCP is a standard way for a company to offer its systems to AI assistants as tools.</p>
+    <p>With that server, an AI assistant could search our flights, check a booking, and look up the baggage allowance.</p>
+    <p data-s="1">We knew who it was for: the traveler who asks their own assistant. But let me be frank, we had no idea how it would be used. Nobody had asked us for it. We built it anyway.</p>
   </aside>
 </section>
 
@@ -548,10 +591,19 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <p class="rule" data-step="3">We were not first. Whoever got there first started much smaller.<br><b>We already had a full server, so we submitted all of it. That was our mistake.</b></p>
   <aside class="notes" lang="tr">
     <p>Sonra onay sürecine girdik.</p>
-    <p>Sunucuyu yapmak üç hafta sürmüştü. ChatGPT'de ise uygulamamız üç kez reddedildi, yayına almamız üç dört ay sürdü. Claude'da onay iki hafta kadar sürdü.</p>
-    <p>Bu yüzden ChatGPT'de birinci olamadık. Birinci olan çok daha küçük bir uygulamayla başlamıştı.</p>
+    <p data-s="1">Sunucuyu yapmak üç hafta sürmüştü. ChatGPT'de ise uygulamamız üç kez reddedildi; yayına girmesi üç dört ay sürdü.</p>
+    <p data-s="2">Claude'da onay iki hafta kadar sürdü.</p>
+    <p data-s="3">Bu yüzden ChatGPT'de ilk olamadık. İlk olan, çok daha küçük bir uygulamayla başlamıştı.</p>
     <p>Bizim hatamız şuydu: elimizde hazır bir MCP sunucusu var diye başvuruya her şeyi koyduk. Küçük başlasaydık daha erken yayına girerdik.</p>
     <p>Yapmak, işin kısa süren kısmıydı.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Then came the app review.</p>
+    <p data-s="1">Building the server had taken three weeks. In ChatGPT our app was rejected three times, and it took three to four months to go live.</p>
+    <p data-s="2">In Claude, approval took about two weeks.</p>
+    <p data-s="3">So we were not first in ChatGPT. Whoever got there first had started with a much smaller app.</p>
+    <p>Our mistake was this: we already had a full MCP server, so we submitted everything. Had we started small, we would have gone live sooner.</p>
+    <p>Building was the short part.</p>
   </aside>
 </section>
 
@@ -567,14 +619,24 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <div class="board__row" data-step="1"><div class="flap"><b>0</b><b>9</b><em>OCT</em></div><p>Draft 0.1 is published.</p></div>
     <div class="board__row now" data-step="2"><div class="flap"><b>1</b><b>3</b><em>OCT</em></div><p>A first version is running at Turkish Airlines.</p></div>
   </div>
-  <p class="rule" data-step="3">Again, we did not know what it would become.<br><b>You plant. You do not make it grow.</b></p>
+  <p class="rule" data-step="3">Again, we did not know what it would become.<br><b>Again, we built it anyway.</b></p>
   <aside class="notes" lang="tr">
     <p>Ekim 2026. Meta ve Sierra, Personal Agent Protocol'ü duyurdu. Kısa adı Poppy.</p>
-    <p>MCP, ajanın neyi yapabileceğini söylüyordu. Poppy ise şu soruya cevap veriyor: bu ajan kim ve onu kim gönderdi?</p>
-    <p>9 Ekim'de ilk taslak yayımlandı. 13 Ekim'de ilk sürümümüz çalışıyordu; yazması bir gün sürdü.</p>
+    <p>MCP, ajanın ne yapabileceğini söylüyordu. Poppy ise şu soruya cevap veriyor: bu ajan kim ve onu kim gönderdi?</p>
+    <p data-s="1">9 Ekim'de ilk taslak yayımlandı.</p>
+    <p data-s="2">13 Ekim'de ilk sürümümüz çalışıyordu; yazması bir gün sürdü.</p>
     <p>İlk sunucu üç hafta sürmüştü. Bu kez ilk sürüm bir günde çıktı, çünkü sıfırdan başlamıyorduk.</p>
-    <p>Ama yine aynı şey oldu: çalıştırdık ve bununla ne yapacağımızı bilmiyorduk. MCP'yi ilk yaptığımız günkü gibi.</p>
-    <p>Ekersiniz. Yeşertmek sizin elinizde değildir.</p>
+    <p data-s="3">Ama yine aynı şey oldu: bunun nereye varacağını bilmiyorduk. Tıpkı ilk MCP sunucusunu yaptığımız gün gibi.</p>
+    <p>Yine de yaptık.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>October 2026. Meta and Sierra announced the Personal Agent Protocol. Poppy, for short.</p>
+    <p>MCP said what an agent can do. Poppy answers a different question: who is this agent, and who sent it?</p>
+    <p data-s="1">On the 9th of October the first draft was published.</p>
+    <p data-s="2">On the 13th, our first version was running. Writing it took one day.</p>
+    <p>The first server had taken three weeks. This time the first version took a day, because we were not starting from zero.</p>
+    <p data-s="3">But the same thing happened again: we did not know what it would become. Just like the day we built our first MCP server.</p>
+    <p>And again, we built it anyway.</p>
   </aside>
 </section>
 
@@ -619,14 +681,24 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
         </div>
         <div class="composer"><div class="composer__box"><span class="composer__ph">Message</span><span class="composer__t" data-step="0">Can I upgrade Friday's London flight to business?</span></div><i class="composer__send"><svg><use href="#i-up"/></svg></i></div>
       </div>
-      <figcaption class="badge">RECORDED ON THE LIVE SYSTEM</figcaption>
+      <figcaption class="badge">RECORDED WITH A TEST BOOKING</figcaption>
     </figure>
   </div>
   <aside class="notes" lang="tr">
     <p>O taslaktan ne çıktığını göstereyim. Ekrandaki bir çizim, ama akış gerçekte de böyle.</p>
-    <p>Bir yolcu, kullandığı yapay zeka asistanına Londra uçuşunu business class'a yükseltip yükseltemeyeceğini soruyor. Asistan teklifi bizden alıyor. Ödemeye gelince duruyor ve yolcuya soruyor.</p>
-    <p>Yolcu onaylıyor, ödemeyi de bizim sitemizde yapıyor.</p>
-    <p>Yolcu sitemize girmedi, uygulamamızı açmadı. Bizimle konuşan, onun ajanıydı. Konuşmanın adı buradan geliyor.</p>
+    <p>Bir yolcu, kullandığı yapay zeka asistanına Londra uçuşunu business class'a yükseltip yükseltemeyeceğini soruyor.</p>
+    <p data-s="1">Asistan soruyu bize iletiyor ve teklifi bizden alıyor.</p>
+    <p data-s="2">Ödemeye gelince duruyor ve yolcuya soruyor.</p>
+    <p data-s="3">Yolcu onaylıyor, ödemeyi de bizim sitemizde yapıyor.</p>
+    <p>Yolcu bu soruyu sormak için sitemize girmedi, uygulamamızı açmadı. Bizimle konuşan, onun ajanıydı. Konuşmanın adı buradan geliyor.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Let me show you what came out of that draft. What you see is a drawing, but the real flow works the same way.</p>
+    <p>A traveler asks her AI assistant whether she can upgrade her London flight to business class.</p>
+    <p data-s="1">The assistant passes the question to us and gets the offer from us.</p>
+    <p data-s="2">When it comes to payment, it stops and asks her.</p>
+    <p data-s="3">She approves, and she pays on our site.</p>
+    <p>She did not come to our website to ask. She did not open our app. The one talking to us was her agent. That is where the title of this talk comes from.</p>
   </aside>
 </section>
 
@@ -645,9 +717,15 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <p class="src">Source: Sierra, "Releasing Personal Agent Protocol 1.0", 13 November 2026</p>
   <aside class="notes" lang="tr">
     <p>Bir ay sonra, 13 Kasım'da protokolün 1.0 sürümü yayımlandı.</p>
-    <p>Duyuruda bize ayrılmış bir başlık vardı. Protokolü yayına alan tasarım ortakları arasında üç şirketin adı geçiyordu: Mercury, Synchrony ve Turkish Airlines.</p>
-    <p>Aynı gün tasarım ortağı sayısı yüzü geçti, Shopify protokolü bütün mağazalarında açtı.</p>
-    <p>Buraya kadar anlattığım, işin görünen kısmı. Şimdi asıl öğrendiğimizi söyleyeyim.</p>
+    <p data-s="1">Duyuruda bize ayrılmış bir başlık vardı. Protokolü yayına alan tasarım ortakları arasında üç şirketin adı geçiyordu: Mercury, Synchrony ve Turkish Airlines.</p>
+    <p data-s="2">Tasarım ortaklarının sayısı yüzü geçmişti. Shopify protokolü bütün mağazalarında açmıştı.</p>
+    <p>Buraya kadar anlattıklarım işin görünen kısmı. Şimdi asıl öğrendiğimizi anlatayım.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>One month later, on the 13th of November, version 1.0 of the protocol was released.</p>
+    <p data-s="1">The announcement had a headline about us. Among the design partners going live, three companies were named: Mercury, Synchrony and Turkish Airlines.</p>
+    <p data-s="2">There were more than a hundred design partners by then. Shopify had turned the protocol on for every store.</p>
+    <p>Everything so far is the visible part. Now let me tell you what we really learned.</p>
   </aside>
 </section>
 
@@ -664,12 +742,20 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <div data-step="3"><span class="num">3</span><h3>Getting a yes.</h3><p>In a large company a new idea is hard to explain. A working one is easy to show.</p></div>
   </div>
   <aside class="notes" lang="tr">
-    <p>Bugün bir şeyi yapmak kolay. Önemli olan, neyi yapacağınız.</p>
+    <p>Bugün bir şeyi yapmak kolay. Zor olan, neyi yapacağını bilmek.</p>
     <p>Bu işlerde üç şey zordu. Hiçbiri kod değildi.</p>
-    <p>Birincisi, erken görmek. Henüz kimsenin kullanmadığı bir şeye bakıp bundan ne çıkabileceğini düşünmek.</p>
-    <p>İkincisi, neye yatırım yapacağına karar vermek. Her şeyi bir haftada yapabiliyorsanız yapılabilecekler listesi hiç bitmiyor.</p>
-    <p>Üçüncüsü, "evet" almak. Büyük bir kurumda yeni bir fikri anlatmak zordur. Çalışan bir şeyi göstermek ise kolaydır. Yapmak ucuzladığı için artık önce yapıp sonra gösterebiliyorsunuz.</p>
+    <p data-s="1">Birincisi, erken görmek. Henüz kimsenin kullanmadığı bir şeye bakıp bundan ne çıkabileceğini düşünmek.</p>
+    <p data-s="2">İkincisi, neye yatırım yapacağına karar vermek. Her şey bir haftada yapılabiliyorsa yapılacaklar listesi hiç bitmez.</p>
+    <p data-s="3">Üçüncüsü, onay almak. Büyük bir kurumda yeni bir fikri anlatmak zordur. Çalışan bir şeyi göstermek ise kolaydır. Yapmak ucuzladığı için artık önce yapıp sonra gösterebiliyorsunuz.</p>
     <p>Peki neyi yapacağımıza nasıl karar veriyoruz? Biz üç şeye bakıyoruz: fayda, estetik, farklılık.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Building is easy now. Knowing what to build is not.</p>
+    <p>Three things were hard in this work. None of them was code.</p>
+    <p data-s="1">First, seeing it early. Looking at something nobody uses yet and asking what it could become.</p>
+    <p data-s="2">Second, choosing where to invest. When anything can be built in a week, the list of things to build never ends.</p>
+    <p data-s="3">Third, getting a yes. In a large company a new idea is hard to explain. A working one is easy to show. And because building got cheap, you can now build first and show after.</p>
+    <p>So how do we decide what to build? We look at three things: benefit, aesthetics and difference.</p>
   </aside>
 </section>
 
@@ -687,10 +773,22 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </div>
   <p class="rule" data-step="3">One question at every step:<br><b>can a traveler now do something they could not do before?</b></p>
   <aside class="notes" lang="tr">
-    <p>Önce fayda. Her işin odağında bir fayda olmalı.</p>
+    <p>Önce fayda. Her işin merkezinde fayda olmalı.</p>
     <p>Bu yıl yapay zekada çok köpük gördük. Köpük gider. İnsanlara faydalı olan kalır.</p>
-    <p>Bizim yolumuza bakın. Önce chatbot vardı: soruları yanıtlar, işlem için siteye yönlendirirdi. Sonra TK Asistan geldi: işlemi kendisi yapıyor. Mayıs 2025'te MCP sunucusuyla ChatGPT ve Claude gibi asistanlar bizim servislerimizi kullanmaya başladı. Bugün ise yolcunun kendi ajanı, onun izniyle geliyor.</p>
+    <p>Bizim geçtiğimiz yola bakın. Önce chatbot vardı: soruları yanıtlar, işlem için siteye yönlendirirdi.</p>
+    <p data-s="1">Sonra TK Asistan geldi: işlemi kendisi yapıyor.</p>
+    <p data-s="2">Mayıs 2025'te MCP sunucusuyla ChatGPT ve Claude gibi asistanlar bizim servislerimizi kullanmaya başladı.</p>
+    <p data-s="3">Bugün ise yolcunun kendi ajanı, onun izniyle geliyor.</p>
     <p>Her adımda kendimize aynı soruyu sorduk: yolcu, dün yapamadığı bir şeyi bugün yapabiliyor mu? Cevap evetse o iş kalıyor.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>First, benefit. Every piece of work should have a benefit at its center.</p>
+    <p>This year we saw a lot of foam in AI. The foam is carried away. What benefits people stays.</p>
+    <p>Look at the road we took. First there was a chatbot: it answered questions, then sent you to the website.</p>
+    <p data-s="1">Then came TK Assistant: it does the job itself.</p>
+    <p data-s="2">In May 2025, with the MCP server, assistants like ChatGPT and Claude started using our services.</p>
+    <p data-s="3">And today the traveler's own agent comes to us, with their permission.</p>
+    <p>At every step we asked ourselves the same question: can a traveler now do something they could not do before? If the answer is yes, that work stays.</p>
   </aside>
 </section>
 
@@ -702,17 +800,25 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </div>
   <div class="ladder">
     <div class="rung"><span>PUBLIC PLACES ARE OPEN TO ALL</span><strong>Search, prices, flight status</strong><p>No sign-in needed.</p></div>
-    <div class="rung" style="--in:90px;--bg:#efe6f3" data-step="1"><span>ENTER A HOME BY ITS DOOR</span><strong>Say who you are, and ask</strong><p>The agent shows a signed identity. The member signs in on our page. The agent never sees the password.</p></div>
-    <div class="rung" style="--in:180px;--bg:#e4d3ea" data-step="2"><span>IF TOLD TO GO BACK, GO BACK</span><strong>No charge without a yes</strong><p>The agent stops and shows the terms. The traveler approves. Payment is completed on turkishairlines.com.</p></div>
+    <div class="rung" style="--in:90px;--bg:#efe6f3" data-step="1"><span>AT THE DOOR, YOU KNOCK</span><strong>Say who you are, and ask</strong><p>The agent shows a signed identity. The member signs in on our page. The agent never sees the password.</p></div>
+    <div class="rung" style="--in:180px;--bg:#e4d3ea" data-step="2"><span>INSIDE, YOU ASK FIRST</span><strong>No charge without a yes</strong><p>The agent stops and shows the terms. The traveler approves. Today, payment is completed on turkishairlines.com.</p></div>
   </div>
   <p class="src">The same server is behind our ChatGPT app and our Claude connector.</p>
   <aside class="notes" lang="tr">
     <p>İkincisi estetik. Ben bunu işi güzel yapmak, adabıyla yapmak olarak anlıyorum.</p>
-    <p>Bir eve nasıl girilir, hepimiz biliriz. Umuma açık yerlere herkes girer. Eve kapısından girilir. Kim olduğunuzu söyler, izin istersiniz. "Dönün" denirse dönersiniz.</p>
+    <p>Misafirliğe nasıl gidilir, hepimiz biliriz. Umuma açık yerlere herkes girer. Bir evin kapısına gelince kapıyı çalar, kim olduğunuzu söylersiniz. İçeri girince de sormadan bir şey almazsınız.</p>
     <p>Protokol bu adabı ajanlara öğretiyor. Biz de öyle uyguladık.</p>
     <p>Uçuş arama, fiyat, uçuş durumu herkese açık. Giriş gerekmiyor.</p>
-    <p>Üyelik bilgileri için ajan imzalı kimliğiyle geliyor, üye de girişini bizim sayfamızda yapıyor. Ajan şifreyi hiç görmüyor.</p>
-    <p>Ücretli bir işlemde ajan duruyor ve koşulları gösteriyor. Yolcu "evet" demeden hiçbir ödeme alınmıyor. Ödeme de turkishairlines.com'da tamamlanıyor.</p>
+    <p data-s="1">Üyelik bilgileri için ajan imzalı kimliğiyle geliyor, üye de girişini bizim sayfamızda yapıyor. Ajan şifreyi hiç görmüyor.</p>
+    <p data-s="2">Ücretli bir işlemde ajan duruyor ve koşulları gösteriyor. Yolcu "evet" demeden hiçbir ödeme alınmıyor. Ödeme bugün turkishairlines.com'da tamamlanıyor.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Second, aesthetics. To me that means doing the work well, with good manners.</p>
+    <p>We all know how to be a guest. Public places are open to everyone. At someone's door, you knock and say who you are. And once inside, you ask before you take anything.</p>
+    <p>The protocol teaches these manners to agents. And that is how we built it.</p>
+    <p>Flight search, prices and flight status are open to everyone. No sign-in needed.</p>
+    <p data-s="1">For membership details, the agent comes with a signed identity, and the member signs in on our page. The agent never sees the password.</p>
+    <p data-s="2">For anything paid, the agent stops and shows the terms. There is no charge until the traveler says yes. Today, payment is completed on turkishairlines.com.</p>
   </aside>
 </section>
 
@@ -728,14 +834,22 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <div class="q" data-step="2"><span class="num">3</span><span class="label">SIGN-IN</span><h3>On whose behalf?</h3><p>The member signs in on the company's own page with OAuth. The agent receives a token, never the password.</p></div>
     <div class="q" data-step="3"><span class="num">4</span><span class="label">APPROVAL</span><h3>May it do this?</h3><p>The company answers with the terms. The user approves. The agent repeats the request, carrying that approval.</p></div>
   </div>
-  <p class="src">Built on MCP, OpenAPI and OAuth · personalagentprotocol.org · Ours is live at mcp.turkishtechlab.com/.well-known/poppy.json</p>
+  <p class="src">Built on MCP, OpenAPI and OAuth · personalagentprotocol.org · Ours is live at www.turkishairlines.com/.well-known/poppy.json</p>
   <aside class="notes" lang="tr">
     <p>Aynı adabın protokoldeki karşılığı dört adım.</p>
     <p>Keşif: şirket tek bir dosya yayımlıyor. Hangi servisleri sunduğunu ve ajanın hangi izinleri isteyebileceğini orada söylüyor. Bizimki yayında, adresi slaytın altında.</p>
-    <p>Kimlik: ajanın kimliği, kendi bilgilerinin ve açık anahtarlarının durduğu bir adres. İsteklerini imzalıyor ve her istekte bir oturum başlığı taşıyor. Böylece karşımızdakinin kim olduğunu doğrulayabiliyoruz.</p>
-    <p>Giriş: üye, şirketin kendi sayfasında OAuth ile giriş yapıyor. Ajan bir token alıyor, şifreyi hiç görmüyor.</p>
-    <p>Onay: ajan ücretli bir işlem istediğinde şirket önce koşulları bildiriyor. Kullanıcı onaylıyor. Ajan aynı isteği bu onayla tekrarlıyor.</p>
+    <p data-s="1">Kimlik: ajanın kimliği, kendi bilgilerinin ve açık anahtarlarının durduğu bir adres. Ajan isteklerini imzalıyor ve her isteğe bir oturum başlığı ekliyor. Böylece karşımızdakinin kim olduğunu doğrulayabiliyoruz.</p>
+    <p data-s="2">Giriş: üye, şirketin kendi sayfasında OAuth ile giriş yapıyor. Ajan bir token alıyor, şifreyi hiç görmüyor.</p>
+    <p data-s="3">Onay: ajan ücretli bir işlem istediğinde şirket önce koşulları bildiriyor. Kullanıcı onaylıyor. Ajan aynı isteği bu onayla tekrarlıyor.</p>
     <p>Protokol sıfırdan bir şey icat etmiyor. MCP, OpenAPI ve OAuth'un üzerine kurulu. İlk sürümü bir günde çıkarabilmemizin nedeni de bu.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>The same manners, written as a protocol, come down to four steps.</p>
+    <p>Discovery: the company publishes one file. It lists the services it offers and the permissions an agent may ask for. Ours is live; the address is at the bottom of the slide.</p>
+    <p data-s="1">Identity: the agent's identity is an address that holds its own details and public keys. The agent signs its requests, and every request carries a session header. That is how we can verify who we are talking to.</p>
+    <p data-s="2">Sign-in: the member signs in on the company's own page, with OAuth. The agent receives a token. It never sees the password.</p>
+    <p data-s="3">Approval: when the agent asks for something paid, the company first answers with the terms. The user approves. Then the agent repeats the same request, carrying that approval.</p>
+    <p>The protocol does not invent anything from scratch. It is built on MCP, OpenAPI and OAuth. That is also why we could ship a first version in one day.</p>
   </aside>
 </section>
 
@@ -761,9 +875,18 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <aside class="notes" lang="tr">
     <p>Üçüncüsü farklılık. Herkes kendi mizacına göre iş yapar.</p>
     <p>Eylül'de Amazon, Meta'nın ajanı Muse'un sitesine girmesini engelledi. Gerekçesi, ajanın kim olduğunu söylememesiydi. Bu da bir yol.</p>
-    <p>Biz başka bir yol seçtik, çünkü bizim mizacımız misafirperverlik. Biz yolcumuza misafir deriz. Misafirin adına gelen ajana da kapımız açık.</p>
+    <p data-s="1">Biz başka bir yol seçtik, çünkü bizim mizacımız misafirperverlik.</p>
+    <p data-s="2">Biz yolcumuza misafir deriz. Misafirin adına gelen ajana da kapımız açık.</p>
     <p>Ama evin kuralları var: yalnızca listemizdeki ajanlar bağlanır, ajan şifreyi görmez, yolcunun onayı olmadan ödeme alınmaz.</p>
     <p>Aynı protokolü başka bir şirket başka türlü uygular. Olması gereken de bu.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Third, difference. Everyone works in their own way.</p>
+    <p>In September, Amazon blocked Meta's agent, Muse, from its site. The reason given was that the agent did not say who it was. That is one way.</p>
+    <p data-s="1">We chose another way, because our way is hospitality.</p>
+    <p data-s="2">At Turkish Airlines we call a passenger a guest. And an agent that comes on behalf of a guest is welcome too.</p>
+    <p>But the house has rules: only agents on our list can connect, the agent never sees the password, and there is no charge without the traveler's approval.</p>
+    <p>Another company will apply the same protocol differently. And that is how it should be.</p>
   </aside>
 </section>
 
@@ -787,10 +910,18 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <aside class="notes" lang="tr">
     <p>Bu işleri kalabalık bir ekiple yapmadık.</p>
     <p>Kodu yapay zeka yazdı. Neyin yazılacağına biz karar verdik.</p>
-    <p>Sıfırdan başlamadık. MCP sunucumuz ve Miles&amp;Smiles girişimiz hazırdı, protokolü bunların üzerine kurduk.</p>
-    <p>İlk sürüm bir günde çıktı. Aynı gece kodu ikinci bir ajana incelettik ve bulduklarını düzelttik. Ertesi gün başka bir ajanla denedik. Bir hafta içinde taslağın yeni sürümüne geçmiştik.</p>
-    <p>Hangi giriş yöntemine izin vereceğimize, hangi ajanları listeye alacağımıza, hangi adımda yolcuya soracağımıza biz karar verdik.</p>
-    <p>İlk iş üç hafta sürdü. Üçüncüsünde ilk sürüm bir günde çıktı. Erken atılan her adım bir sonrakini ucuzlatıyor. Erken başlamanın asıl getirisi bu.</p>
+    <p data-s="1">Sıfırdan başlamadık. MCP sunucumuz ve Miles&amp;Smiles girişimiz hazırdı, protokolü bunların üzerine kurduk.</p>
+    <p data-s="2">İlk sürüm bir günde çıktı. Aynı gece kodu ikinci bir ajana incelettik ve bulduklarını düzelttik. Ertesi gün başka bir ajanla denedik. Bir hafta içinde taslağın yeni sürümüne geçmiştik.</p>
+    <p data-s="3">Hangi giriş yöntemine izin vereceğimize, hangi ajanları listeye alacağımıza, hangi adımda yolcuya soracağımıza biz karar verdik.</p>
+    <p data-s="4">İlk iş üç hafta sürdü. Üçüncüsünde ilk sürüm bir günde çıktı. Erken atılan her adım bir sonrakini ucuzlatıyor. Erken başlamanın asıl kazancı bu.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>We did not do this with a large team.</p>
+    <p>AI wrote the code. We chose what to write.</p>
+    <p data-s="1">We did not start from zero. Our MCP server and our Miles&amp;Smiles sign-in were already there, and the protocol went on top of them.</p>
+    <p data-s="2">The first version was done in a day. That same night we had a second agent review the code, and we fixed what it found. The next day we tested it with another agent. Within a week we had moved to the next draft.</p>
+    <p data-s="3">Which sign-in to allow, which agents to list, at which step to ask the traveler: those decisions stayed with us.</p>
+    <p data-s="4">The first job took three weeks. The third time, a first version took one day. Every early step makes the next one cheaper. That is the real gain of starting early.</p>
   </aside>
 </section>
 
@@ -811,22 +942,31 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     </div>
     <div class="turn" data-step="2">
       <p class="joined">A PERSON AT TURKISH AIRLINES JOINED</p>
-      <p class="note"><span class="label">HANDOFF</span>Either side can ask for a person.</p>
+      <p class="note"><span class="label">HANDOFF</span>Her agent can ask for a person.</p>
     </div>
     <div class="turn" data-step="3">
       <div class="ask"><span class="by">TO THE TRAVELER</span><p class="stream">Upgrade Friday's flight to Business with miles?</p><div class="ask__btns" style="margin-top:6px"><span>Approve</span><span>Not now</span></div></div>
       <p class="note"><span class="label">APPROVAL</span>A message is never an approval.</p>
     </div>
   </div>
-  <p class="rule" data-step="4">All of this is in version 1.0 of the protocol. <b>At Turkish Airlines it is not switched on yet.</b></p>
+  <p class="rule" data-step="4">All of this is in version 1.0 of the protocol. <b>At Turkish Airlines it is built and coming soon.</b></p>
   <aside class="notes" lang="tr">
-    <p>Buraya kadar anlattığım, ajanın bizim servislerimizi kullanmasıydı. Protokolde bir yol daha var: yolcunun ajanının bizim ajanımızla konuşması. Ekrandaki bir çizim; bizde henüz açık değil.</p>
+    <p>Buraya kadar anlattığım, ajanın bizim servislerimizi kullanmasıydı. Protokolde bir yol daha var: yolcunun ajanının bizim ajanımızla konuşması. Ekrandaki bir çizim. Biz bunu yazdık, henüz açmadık.</p>
     <p>TK Asistan'ı yolcularla konuşsun diye yaptık. Aynı asistan, yolcunun ajanıyla da konuşabilir.</p>
     <p>Nasıl olur? Keşif dosyamıza bir satır daha ekleriz: şirketin kendi ajanı burada, şu konularda yardımcı olur. Yolcunun ajanı onu bulur ve konuşmayı başlatır.</p>
-    <p>Genel sorular için giriş gerekmez. Hesap gerektiğinde TK Asistan giriş ister.</p>
-    <p>İki taraf da araya bir insan alabilir. Ajan bizden bir temsilci isteyebilir, biz de yolcunun kendisiyle konuşmak isteyebiliriz. Her mesajda kimin yazdığı da belli olur: insan mı, yapay zeka mı.</p>
-    <p>Ücretli bir adımda yine yolcunun onayı beklenir. Konuşmada yazılan bir cümle onay sayılmaz.</p>
-    <p>Bunların hepsi protokolün 1.0 sürümünde var. Bizde henüz açık değil. Ama chatbotla başlayan yolun bir sonraki adımı bu: iki tarafta da ajan, kararda yine insan.</p>
+    <p data-s="1">Genel sorular için giriş gerekmez. Hesap bilgisi gerektiğinde TK Asistan giriş ister.</p>
+    <p data-s="2">Yolcunun ajanı gerektiğinde bizden bir temsilci isteyebilir. Her mesajda kimin yazdığı da belli olur: insan mı, yapay zeka mı.</p>
+    <p data-s="3">Ücretli bir adımda yine yolcunun onayı beklenir. Konuşmada yazılan bir cümle onay sayılmaz.</p>
+    <p data-s="4">Bunların hepsi protokolün 1.0 sürümünde var. Biz de yazdık; çok yakında açıyoruz. Chatbotla başlayan yolun bir sonraki adımı bu: iki tarafta da ajan, kararda yine insan.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>So far, the agent was using our services. The protocol has one more path: the traveler's agent talking to our agent. What you see is a drawing. We have built it, and we have not switched it on yet.</p>
+    <p>We made TK Assistant to talk with travelers. The same assistant can talk with a traveler's agent too.</p>
+    <p>How would it work? We add one more line to our discovery file: the company's own agent is here, and it can help with these topics. The traveler's agent finds it and starts the conversation.</p>
+    <p data-s="1">General questions need no sign-in. When account details are needed, TK Assistant asks for sign-in.</p>
+    <p data-s="2">The traveler's agent can ask for a person when it needs one. And every message says who wrote it: a human or an AI.</p>
+    <p data-s="3">For anything paid, the traveler's approval is still required. A sentence written in the conversation never counts as approval.</p>
+    <p data-s="4">All of this is in version 1.0 of the protocol. We have built it, and it is coming soon. This is the next step on the road that began with a chatbot: an agent on both sides, and the decision still with a person.</p>
   </aside>
 </section>
 
@@ -845,19 +985,27 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   </div>
   <p class="rule" data-step="3">Know who it is for.<br><b>The rest you learn on the way.</b></p>
   <aside class="notes" lang="tr">
-    <p>Size bırakmak istediğim şey üç soru. Bir işe başlamadan önce sorun.</p>
+    <p>Aklınızda üç soru kalsın istiyorum. Bir işe başlamadan önce bunları sorun.</p>
     <p>Kime faydası var? O kişiyi gözünüzün önüne getirin. Bugün yapamadığı neyi yarın yapabilecek?</p>
-    <p>Güzel yapılmış mı? Sizin hesabınız, sizin paranız, sizin veriniz olsaydı içiniz rahat eder miydi?</p>
-    <p>Size ait mi? Başka bir ekip olsa aynısını mı yapardı?</p>
-    <p>Birincisinden başlayın. Baştaki hikayeyi hatırlayın: ilk sunucuyu yaparken nasıl kullanılacağını bilmiyorduk. Ama kimin için yaptığımızı biliyorduk.</p>
+    <p data-s="1">Güzel yapılmış mı? Sizin hesabınız, sizin paranız, sizin veriniz olsaydı içiniz rahat eder miydi?</p>
+    <p data-s="2">Size özgü mü? Başka bir ekip olsa aynısını mı yapardı?</p>
+    <p data-s="3">Birincisinden başlayın. Baştaki hikayeyi hatırlayın: ilk sunucuyu yaparken nasıl kullanılacağını bilmiyorduk. Ama kimin için yaptığımızı biliyorduk.</p>
     <p>Kimin için yaptığınızı bilin. Gerisini yolda öğrenirsiniz.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>I want to leave you with three questions. Ask them before you start building.</p>
+    <p>Who benefits? Picture that person. What will they be able to do tomorrow that they cannot do today?</p>
+    <p data-s="1">Is it done well? If it were your account, your money, your data, would you be at ease?</p>
+    <p data-s="2">Is it yours? Would another team have built it the same way?</p>
+    <p data-s="3">Start with the first one. Remember the first story: when we built that server, we did not know how it would be used. But we knew who it was for.</p>
+    <p>Know who it is for. The rest you learn on the way.</p>
   </aside>
 </section>
 
 <!-- 15 -->
 <section class="slide dark cover" id="close" data-aurora="1" data-title="Close">
   <img class="logo" src="img/tt-logo-light.svg" alt="Turkish Technology" width="300" height="60">
-  <h2 class="h2" style="font-size:84px;max-width:1560px"><span>Somewhere, someone is writing<br>the next draft.</span><span class="hl-d">Race to do good.</span></h2>
+  <h2 class="h2" style="font-size:84px;max-width:1560px"><span>With every hardship comes ease.</span><span class="hl-d">Start with what is easy.</span></h2>
   <div class="end__row">
     <div class="who"><strong>Ekrem Kenter</strong><span>Digital Lab Lead · Turkish Technology</span></div>
     <div class="qr"><div><span class="label">SLIDES</span><strong>mek.dev/alive</strong></div><img src="img/qr-alive.svg" alt="QR code for the slides: mek.dev/alive" width="190" height="190"></div>
@@ -865,8 +1013,18 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <aside class="notes" lang="tr">
     <p>Şu anda bir yerlerde biri bir sonraki taslağı yazıyor. Belki sizin alanınızda.</p>
     <p>Nereye varacağını henüz kimse bilmiyor. Biz de bilmiyorduk.</p>
-    <p>Yarışacaksak hayırda yarışalım.</p>
-    <p>Teşekkür ederim. Sunuma bu adresten ulaşabilirsiniz, sorularınızı memnuniyetle alırım.</p>
+    <p>Neyi yapacağını bilmek zor. Ama her zorlukla beraber bir kolaylık vardır: bugün yapmak kolay.</p>
+    <p>Siz kolay olandan başlayın.</p>
+    <p>Teşekkür ederim. Sunuma bu adresten ulaşabilirsiniz.</p>
+    <p data-live>Sorularınız varsa memnuniyetle cevaplarım.</p>
+  </aside>
+  <aside class="notes" lang="en">
+    <p>Somewhere, right now, someone is writing the next draft. Maybe in your field.</p>
+    <p>Nobody knows yet where it will lead. We did not know either.</p>
+    <p>Knowing what to build is hard. But with every hardship comes ease: today, building is easy.</p>
+    <p>Start with what is easy.</p>
+    <p>Thank you. You can find these slides at this address.</p>
+    <p data-live>I am happy to take your questions.</p>
   </aside>
 </section>
 
@@ -878,6 +1036,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     <button type="button" id="bPrev" aria-label="Previous" title="Previous (←)">←</button>
     <button type="button" id="bNext" aria-label="Next" title="Next (→)">→</button>
     <button type="button" id="bOv" title="Overview (O)">Slides</button>
+    <button type="button" id="bNarr" title="Narration, in English or Turkish (N)" hidden>Listen</button>
     <button type="button" id="bPv" title="Speaker view only (P)">Notes</button>
     <button type="button" id="bFs" title="Present (F): full screen. With a second display, the speaker view opens on the other one.">Present</button>
   </div>
@@ -885,6 +1044,15 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   <div class="bar"><i></i></div>
 </div>
 <div class="sr" aria-live="polite" id="live"></div>
+<div class="narr" id="narr" role="region" aria-label="Narration" hidden>
+  <button type="button" class="narr__pp" id="nPp" aria-label="Pause"></button>
+  <div class="narr__meta"><span class="narr__t" id="nT"></span><span class="narr__bar"><i id="nBar"></i></span><span class="narr__d" id="nD"></span></div>
+  <button type="button" class="narr__b" id="nTx" aria-expanded="false" aria-controls="nTxt">Text</button>
+  <button type="button" class="narr__b" id="nLang" aria-label="Narration language" title="Switch between English and Turkish">EN</button>
+  <button type="button" class="narr__b" id="nSp" aria-label="Narration speed">1×</button>
+  <button type="button" class="narr__b" id="nX" aria-label="Close narration">✕</button>
+</div>
+<div class="narr__txt" id="nTxt" hidden></div>
 
 <dialog class="ov" id="ov" aria-labelledby="ovT">
   <h2 id="ovT">SLIDES</h2>
@@ -938,6 +1106,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
 </div>
 <div class="fin" id="fin" hidden>END</div>
 
+<script src="audio/narration.js"></script>
 <script>
 (() => {
   const qs = new URLSearchParams(location.search);
@@ -961,6 +1130,8 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
   let cur = Math.max(0, slides.findIndex((s) => "#" + s.id === location.hash));
   let step = 0;
   let fwd = true;
+  // Sesli anlatımın durumu (oynatıcı aşağıda, "Sesli anlatım" bölümünde).
+  const narr = { on: false, lang: "en", audio: null, timer: 0, rate: 0, stepAt: 0 };
 
   // ---- Canlı çizimler ----
   // Sohbet sığmadığında gövde yukarı kayar, en yeni mesaj hep görünür. snap: geçişsiz, hemen.
@@ -1076,6 +1247,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
       } catch { update(); }
     } else update();
     if (!opts.silent) send({ t: "state", cur: i, step: st });
+    if (narr.on && changed) narrPlay();
     if (MODE === "presenter" && moved && !t0) startTimer();
   }
   const next = () => (step < maxStep(slides[cur]) ? set(cur, step + 1) : cur + 1 < total && set(cur + 1, 0));
@@ -1229,6 +1401,106 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
     navigator.permissions.query({ name: "window-management" }).then((p) => { if (p.state === "granted" && screen.isExtended) getScr().catch(() => {}); }).catch(() => {});
   }
 
+  // ---- Sesli anlatım ----
+  // Her slaytın notları iki dilde seslendirilmiştir: audio/narration.js (scripts/tts/narrate-talk.mjs üretir).
+  // Anlatım açıkken slayt kendi kaydını çalar; kayıt, notlarda işaretli paragrafa gelince o adımı açar; bitince sunum ilerler.
+  const NARR = MODE === "deck" && !STAGE ? window.NARRATION : null;
+  const RATES = [1, 1.15, 1.3];
+  const NT = {
+    en: { region: "Narration", voice: "AI clone of Ekrem Kenter's voice", none: "This slide has no narration", end: "End of the narration", text: "Text" },
+    tr: { region: "Sesli anlatım", voice: "Ekrem Kenter'in yapay zeka ile klonlanmış sesi", none: "Bu slaytın anlatımı yok", end: "Anlatım sona erdi", text: "Metin" },
+  };
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  };
+  const narrOf = (i) => NARR?.[narr.lang]?.[slides[i].id];
+  const narrIcon = (playing) => { const b = $("nPp"); b.innerHTML = playing ? ICON.pause : ICON.play; b.setAttribute("aria-label", playing ? "Pause" : "Play"); };
+  function narrPlay() {
+    clearTimeout(narr.timer);
+    const a = narr.audio, n = narrOf(cur);
+    $("nT").textContent = `${pad(cur + 1)} / ${pad(total)} · ${slides[cur].dataset.title}`;
+    $("nD").textContent = n ? NT[narr.lang].voice : NT[narr.lang].none;
+    $("nBar").style.width = "0";
+    const notes = slides[cur].querySelector(`.notes[lang="${narr.lang}"]`), txt = $("nTxt");
+    txt.innerHTML = notes ? notes.innerHTML : "";
+    txt.lang = narr.lang; txt.scrollTop = 0;
+    narr.stepAt = performance.now();
+    if (!n) { a.pause(); return; }
+    a.src = n.src;
+    a.playbackRate = RATES[narr.rate];
+    a.play().catch(() => narrIcon(false));
+  }
+  function narrTick() {
+    const a = narr.audio, n = narrOf(cur);
+    $("nBar").style.width = (a.duration ? (a.currentTime / a.duration) * 100 : 0) + "%";
+    // Adımlar tek tek ve en az 2,2 sn arayla açılır, çizimler oynayabilsin diye.
+    if (n && n.cues.some(([s, t]) => s > step && t <= a.currentTime) && performance.now() - narr.stepAt > 2200) {
+      narr.stepAt = performance.now();
+      set(cur, step + 1);
+    }
+  }
+  function narrEnded() {
+    const s = slides[cur];
+    const still = () => narr.on && slides[cur] === s;
+    // Kayıt bitti: açılmamış adım kaldıysa önce onlar açılır, sonra sunum ilerler.
+    if (step < maxStep(s)) { narr.timer = setTimeout(() => { if (still()) { set(cur, step + 1); narrEnded(); } }, 1400); return; }
+    if (cur + 1 >= total) { $("nD").textContent = NT[narr.lang].end; narrIcon(false); return; }
+    narr.timer = setTimeout(() => { if (still()) set(cur + 1, 0); }, 1100);
+  }
+  function narrStart(lang) {
+    if (!NARR) return;
+    if (lang) narr.lang = lang;
+    if (!narr.audio) {
+      const a = (narr.audio = new Audio());
+      a.preload = "auto";
+      a.addEventListener("play", () => narrIcon(true));
+      a.addEventListener("pause", () => narrIcon(false));
+      a.addEventListener("timeupdate", narrTick);
+      a.addEventListener("ended", narrEnded);
+    }
+    narr.on = true;
+    try { localStorage.setItem("alive-narr-lang", narr.lang); } catch {}
+    document.body.classList.add("narr-on");
+    const box = $("narr");
+    box.hidden = false; box.lang = narr.lang; box.setAttribute("aria-label", NT[narr.lang].region);
+    $("nLang").textContent = narr.lang.toUpperCase();
+    $("nTx").textContent = NT[narr.lang].text;
+    narrPlay();
+  }
+  function narrStop() {
+    narr.on = false;
+    clearTimeout(narr.timer);
+    narr.audio?.pause();
+    document.body.classList.remove("narr-on");
+    $("narr").hidden = true;
+    $("nTxt").hidden = true;
+    $("nTx").setAttribute("aria-expanded", "false");
+  }
+  if (NARR) {
+    let saved = "";
+    try { saved = localStorage.getItem("alive-narr-lang") || ""; } catch {}
+    narr.lang = NARR[saved] ? saved : (navigator.language || "en").toLowerCase().startsWith("tr") && NARR.tr ? "tr" : "en";
+    document.body.classList.add("has-narr");
+    document.querySelectorAll("[data-listen]").forEach((b) => {
+      b.classList.toggle("is-main", b.dataset.listen === narr.lang);
+      b.addEventListener("click", () => { b.blur(); narrStart(b.dataset.listen); });
+    });
+    $("bNarr").hidden = false;
+    $("bNarr").onclick = () => (narr.on ? narrStop() : narrStart());
+    $("nPp").onclick = () => {
+      const a = narr.audio;
+      if (a.ended || !narrOf(cur)) narrPlay();
+      else if (a.paused) a.play().catch(() => {});
+      else { a.pause(); clearTimeout(narr.timer); }
+    };
+    $("nLang").onclick = () => narrStart(narr.lang === "en" ? "tr" : "en");
+    $("nSp").onclick = () => { narr.rate = (narr.rate + 1) % RATES.length; narr.audio.playbackRate = RATES[narr.rate]; $("nSp").textContent = RATES[narr.rate] + "×"; };
+    $("nTx").onclick = () => { const t = $("nTxt"); t.hidden = !t.hidden; $("nTx").setAttribute("aria-expanded", String(!t.hidden)); };
+    $("nX").onclick = narrStop;
+    document.querySelectorAll(".narr button").forEach((b) => b.addEventListener("click", () => b.blur()));
+  }
+
   // ---- Klavye, dokunma, düğmeler ----
   if (MODE !== "embed") {
     addEventListener("keydown", (e) => {
@@ -1242,6 +1514,7 @@ html:active-view-transition-type(backward)::view-transition-new(root) { animatio
       else if (k === "o" || k === "O") openOv();
       else if (k === "p" || k === "P") openPv();
       else if (k === "f" || k === "F") present();
+      else if (NARR && (k === "n" || k === "N")) (narr.on ? narrStop() : narrStart());
       else if (STAGE && (k === "h" || k === "H")) stg.showModal();
       else if (k === "b" || k === "B" || k === ".") document.body.classList.toggle("blackout");
     });
