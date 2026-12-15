@@ -45,13 +45,13 @@
     "generated": "2026-10-09"
   },
   "personal-agent-protocol-turkish-airlines": {
-    "src": "https://cdn.mek.app/mek.dev/audio/personal-agent-protocol-turkish-airlines.112927086f3a.mp3",
-    "seconds": 780,
-    "bytes": 9362013,
-    "textHash": "112927086f3a",
+    "src": "https://cdn.mek.app/mek.dev/audio/personal-agent-protocol-turkish-airlines.1921e77567bd.mp3",
+    "seconds": 833,
+    "bytes": 9998356,
+    "textHash": "1921e77567bd",
     "voice": "cloned",
     "model": "eleven_v4",
-    "generated": "2026-10-19"
+    "generated": "2026-12-15"
   },
   "agents-write-yesterdays-web": {
     "src": "https://cdn.mek.app/mek.dev/audio/agents-write-yesterdays-web.9eb483103973.mp3",
@@ -61,5 +61,14 @@
     "voice": "cloned",
     "model": "eleven_v4",
     "generated": "2026-11-11"
+  },
+  "your-customer-is-now-an-agent": {
+    "src": "https://cdn.mek.app/mek.dev/audio/your-customer-is-now-an-agent.379dbb083387.mp3",
+    "seconds": 378,
+    "bytes": 4531082,
+    "textHash": "379dbb083387",
+    "voice": "cloned",
+    "model": "eleven_v4",
+    "generated": "2026-12-15"
   }
 }

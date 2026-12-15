@@ -9,9 +9,10 @@ image: /og/your-customer-is-now-an-agent.png
 imageAlt: "Title card for the essay Your Customer Is Now an Agent. A boarding pass from Istanbul to Konya reads: found by her agent, approved by her, paid by her."
 ---
 
-*Drafted with Claude from my talk at Alive AI Istanbul; views are my own.
-The [slides](/talks/alive-ai-2026/) are online, narrated in English and
-Turkish.*
+*Researched and drafted with Claude; views are my own.*
+
+*This is the written form of my talk at Alive AI Istanbul. The
+[slides](/talks/alive-ai-2026/) are online, narrated in English and Turkish.*
 
 "Konya on Saturday after nine, for my mother-in-law."
 
