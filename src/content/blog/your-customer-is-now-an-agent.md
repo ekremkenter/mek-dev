@@ -22,7 +22,7 @@ the assistant does the searching.
 
 It's early, but it can already be measured: in the 2025 holiday season, traffic
 from AI assistants to travel sites was up
-[539% on the year before](https://business.adobe.com/assets/pdfs/resources/reports/ai-traffic-report/ai-sourced-traffic-insights-2025.pdf),
+[539% on the year before](https://business.adobe.com/blog/ai-driven-traffic-surges-across-industries),
 according to Adobe. The one who arrives at an airline's door is, more and
 more often, someone the customer sent.
 
