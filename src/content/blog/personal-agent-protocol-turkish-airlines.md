@@ -1,8 +1,8 @@
 ---
 title: "Who Sent This Agent? The Personal Agent Protocol on the Turkish Airlines MCP Server"
-description: Personal agents are about to act for people at companies. What the new Personal Agent Protocol asks of a company, what we built on the Turkish Airlines MCP server in a test environment, and the decisions that mattered.
+description: Personal agents are about to act for people at companies. What the new Personal Agent Protocol asks of a company, what we first built on the Turkish Airlines MCP server, and the decisions that mattered.
 date: 2026-10-14
-updated: 2026-10-19
+updated: 2026-12-15
 kind: essay
 toc: true
 image: /og/personal-agent-protocol-turkish-airlines.png
@@ -10,6 +10,21 @@ imageAlt: "The Turkish Airlines MCP server checks three questions about an incom
 ---
 
 *Researched and drafted with Claude; views are my own.*
+
+**Update, 15 December: live, on version 1.0.** When I wrote this, none of it
+was in production. Now it is. Sierra's
+[announcement of 1.0](https://sierra.ai/blog/releasing-poppy) on 13 November
+named Turkish Airlines among the design partners going live, and our
+discovery file answers on
+[www.turkishairlines.com](https://www.turkishairlines.com/.well-known/poppy.json)
+and declares version 1.0. The post below describes the October build, and
+three things in it have changed since. There is no session token anymore:
+the agent signs a `Poppy-Session` header on every request, and account access
+is plain OAuth. An operation is no longer a separate proposal: the company
+refuses the request with the exact terms, and the agent repeats it carrying
+the approval. And the protocol now plans to
+[retire Mediated Sign-In](https://personalagentprotocol.org/docs/changelog),
+the method we left out, on 17 March 2027.
 
 **Update, 19 October: Draft 0.2.** The protocol's second draft is out (see
 the [changelog](https://personalagentprotocol.org/docs/changelog)), and until
@@ -49,9 +64,9 @@ and Okta among the technology providers; and, among the companies, PayPal
 and United, the only airline.
 
 On 13 October we built everything in Draft 0.1 that applies to an MCP
-server, except Mediated Sign-In, into the Turkish Airlines MCP server. It
-runs only in a test environment, behind a switch that is off everywhere
-else. None of it is in production.
+server, except Mediated Sign-In, into the Turkish Airlines MCP server. At
+the time it ran only in a test environment, behind a switch that was off
+everywhere else.
 
 ## What the protocol asks of a company
 
@@ -144,7 +159,7 @@ performs each operation at most once.
 
 On the MCP server behind Turkish Airlines' apps in ChatGPT and Claude
 (flight search, flight status, booking lookup, baggage cases, paid upgrades
-and Miles&Smiles sign-in), we added, behind a switch that is on only in our
+and Miles&Smiles sign-in), we added, behind a switch that was on only in our
 test environment:
 
 - **Discovery** at `/.well-known/poppy.json`.
@@ -319,11 +334,11 @@ The [discovery check](https://poppy-inspector.app.turkishtechlab.com/), which ne
 
 ## What's still open
 
-Among what stands between this test build and production:
+In October, among what stood between this test build and production:
 
 - **Discovery on turkishairlines.com itself.** An agent looks for
   `/.well-known/poppy.json` on the company's domain, so the main website has
-  to serve or redirect it, not just the MCP server.
+  to serve or redirect it, not just the MCP server. *It now does.*
 - **Which agents to allow, and on what terms.** The protocol deliberately
   leaves this to each company.
 - **Telling members when an agent connects.**

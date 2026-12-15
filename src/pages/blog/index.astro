@@ -85,7 +85,7 @@ const month = (iso?: string) =>
                     )}
                     {t.link && (
                       <a href={t.link} target="_blank" rel="noopener" class="link">
-                        {t.kind === "Podcast" ? "Listen" : "Watch"}
+                        {t.link.includes("/talks/") ? "See the slides" : t.kind === "Podcast" ? "Listen" : "Watch"}
                       </a>
                     )}
                   </p>

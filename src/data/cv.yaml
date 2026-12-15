@@ -152,6 +152,14 @@ experience:
         integration effort by 90%.
 
 speaking:
+  - title: "Your Customer Is Now an Agent"
+    kind: Talk
+    event: "Alive AI 2026"
+    location: Istanbul
+    date: "2026-12-03"
+    year: 2026
+    essay: /blog/your-customer-is-now-an-agent
+    link: https://mek.dev/talks/alive-ai-2026/
   - title: "Chat Is the New Booking Engine"
     kind: Keynote
     event: "Future of Aviation 2026 (AI in Aviation)"

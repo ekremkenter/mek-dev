@@ -1,0 +1,40 @@
+<svg class="fig hero-art" viewBox="0 30 1000 400" role="img" aria-labelledby="yca-hero-title yca-hero-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="yca-hero-title">One sentence becomes a boarding pass</title>
+  <desc id="yca-hero-desc">A traveler tells her assistant: Konya on Saturday after nine, for my mother-in-law. The sentence leads to a boarding pass from Istanbul to Konya that reads: found by her agent, approved by her, paid by her.</desc>
+  <defs>
+    <marker id="yca-hero-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fig-accent-fill"/></marker>
+  </defs>
+  <!-- what she says -->
+  <text class="mono fig-faint" x="34" y="134" font-size="16" letter-spacing="2.5">ONE SENTENCE</text>
+  <path class="bubble-out" d="M52 154H342a18 18 0 0 1 18 18V306a18 18 0 0 1 -18 18H52a18 18 0 0 1 -18 -18V172a18 18 0 0 1 18 -18z"/>
+  <path class="bubble-out" d="M318 316L360 344L356 296z"/>
+  <g class="bubble-out-text" font-size="26" font-weight="600">
+    <text class="bubble-out-text" x="60" y="202">Konya on Saturday</text>
+    <text class="bubble-out-text" x="60" y="244">after nine, for my</text>
+    <text class="bubble-out-text" x="60" y="286">mother-in-law.</text>
+  </g>
+  <path class="fig-accent-line" d="M376 239H428" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#yca-hero-arrow)"/>
+  <!-- the boarding pass -->
+  <rect class="fig-box" x="444" y="56" width="526" height="348" rx="18" stroke-width="1.5"/>
+  <text class="mono fig-faint" x="478" y="102" font-size="16" letter-spacing="2.5">BOARDING PASS</text>
+  <text class="mono fig-faint" x="936" y="102" font-size="16" letter-spacing="2.5" text-anchor="end">SATURDAY</text>
+  <text class="fig-title" x="478" y="178" font-size="62">IST</text>
+  <text class="fig-title" x="936" y="178" font-size="62" text-anchor="end">KYA</text>
+  <path class="fig-accent-line" d="M606 157H804" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path class="fig-accent-fill" d="M726 157l-16 -5.500l-13 -18h-7l6 18h-14l-6 -8h-5l4 13.500l-4 13.500h5l6 -8h14l-6 18h7l13 -18z"/>
+  <line class="fig-line" x1="462" y1="214" x2="952" y2="214" stroke-width="1.5" stroke-dasharray="5 7"/>
+  <g class="mono fig-faint" font-size="16" letter-spacing="2">
+    <text x="478" y="262">FOUND BY</text>
+    <text x="478" y="312">APPROVED BY</text>
+    <text x="478" y="362">PAID BY</text>
+  </g>
+  <text class="fig-soft" x="668" y="264" font-size="27">Her agent</text>
+  <text class="fig-ink" x="668" y="314" font-size="27" font-weight="650">Her</text>
+  <text class="fig-ink" x="668" y="364" font-size="27" font-weight="650">Her</text>
+  <g>
+    <circle class="fig-accent-fill" cx="920" cy="304" r="16"/>
+    <path class="fig-on-accent" d="M912 304l6 6 10-12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="fig-accent-fill" cx="920" cy="354" r="16"/>
+    <path class="fig-on-accent" d="M912 354l6 6 10-12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
