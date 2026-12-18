@@ -1010,6 +1010,33 @@ h4 {
   }
 }
 
+/* Evrad app page: the screen recording, shaped like the phone it was taken on */
+.evrad-phone {
+  width: min(100%, 17rem);
+  margin-inline: auto;
+}
+.evrad-phone video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 1564;
+  border: 1px solid var(--mek-line);
+  border-radius: 2.25rem;
+  background: #0f1613;
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.45);
+}
+.evrad-phone figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--mek-soft);
+}
+@media (min-width: 64rem) {
+  .evrad-phone {
+    width: 100%;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
