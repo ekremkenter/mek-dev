@@ -364,3 +364,7 @@ consequences. It's the same rule I've argued for
 [on websites with WebMCP](/blog/tools-not-pages-webmcp/) and
 [in chat apps](/blog/one-backend-every-ai-agent/): agents can find, compare
 and prepare, and the consequential step stays with the person.
+
+When an agent talks to another agent instead of calling a tool, the same
+questions come back in a new form. I wrote about that in
+[Nobody Is Typing](/blog/nobody-is-typing/).

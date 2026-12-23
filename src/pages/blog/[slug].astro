@@ -8,7 +8,8 @@ import VideoEmbed from "../../components/VideoEmbed.astro";
 import narrations from "../../data/narration.json";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  // a draft opens by its URL in `pnpm dev`, and is never built or listed
+  const posts = await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
