@@ -14,8 +14,8 @@ guitar. Can both come into the cabin?"
 
 It reads like any message to customer service, but no person typed it into
 that chat. I had asked Muse, Meta's personal assistant, to find out, and Muse
-asked the Turkish Airlines assistant, which my team builds. The answer came
-from an AI too. No to the cat, because
+asked our assistant at Turkish Airlines. The answer came from an AI too. No to
+the cat, because
 [pets aren't carried on flights to the UK](https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/all-terms-and-conditions/).
 Yes to the guitar, if it's small enough. Then Muse asked something I hadn't
 given it: was there another way for the cat? It was told to ask a cargo
