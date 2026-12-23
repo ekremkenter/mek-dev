@@ -45,10 +45,10 @@
     "generated": "2026-10-09"
   },
   "personal-agent-protocol-turkish-airlines": {
-    "src": "https://cdn.mek.app/mek.dev/audio/personal-agent-protocol-turkish-airlines.86ad9277ff99.mp3",
-    "seconds": 841,
-    "bytes": 10094591,
-    "textHash": "86ad9277ff99",
+    "src": "https://cdn.mek.app/mek.dev/audio/personal-agent-protocol-turkish-airlines.a05e4a5069f3.mp3",
+    "seconds": 782,
+    "bytes": 9390852,
+    "textHash": "a05e4a5069f3",
     "voice": "cloned",
     "model": "eleven_v4",
     "generated": "2026-12-23"
