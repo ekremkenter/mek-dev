@@ -72,10 +72,10 @@
     "generated": "2026-12-15"
   },
   "nobody-is-typing": {
-    "src": "https://cdn.mek.app/mek.dev/audio/nobody-is-typing.db4bcb9a5d6d.mp3",
-    "seconds": 350,
-    "bytes": 4197252,
-    "textHash": "db4bcb9a5d6d",
+    "src": "https://cdn.mek.app/mek.dev/audio/nobody-is-typing.633a503c6a2b.mp3",
+    "seconds": 346,
+    "bytes": 4153053,
+    "textHash": "633a503c6a2b",
     "voice": "cloned",
     "model": "eleven_v4",
     "generated": "2026-12-23"

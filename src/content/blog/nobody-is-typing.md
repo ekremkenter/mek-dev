@@ -13,9 +13,10 @@ imageAlt: "Title card for the essay Nobody Is Typing. In a chat, her agent asks 
 guitar. Can both come into the cabin?"
 
 It reads like any message to customer service, but no person typed it into
-that chat. I had asked Muse, Meta's personal assistant, to find out, and Muse
-asked our assistant at Turkish Airlines. The answer came from an AI too. No to
-the cat, because
+that chat. During our tests of the
+[Personal Agent Protocol](https://personalagentprotocol.org), I had asked Muse,
+Meta's personal assistant, to find out, and Muse asked our assistant at
+Turkish Airlines. The answer came from an AI too. No to the cat, because
 [pets aren't carried on flights to the UK](https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/all-terms-and-conditions/).
 Yes to the guitar, if it's small enough. Then Muse asked something I hadn't
 given it: was there another way for the cat? It was told to ask a cargo
@@ -103,9 +104,8 @@ Other things have to be added. Between a person and a company, some facts are
 so obvious that nobody says them: I am the customer, I am here, and when I say
 yes I mean it. With an agent in between, all three are open questions.
 
-The [Personal Agent Protocol](https://personalagentprotocol.org), which
-carried this conversation, gives them a place next to the text, as in this
-shortened example.
+The Personal Agent Protocol, which carried this conversation, gives them a
+place next to the text, as in this shortened example.
 
 ```json
 {
